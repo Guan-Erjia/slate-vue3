@@ -3,20 +3,28 @@ on:
   push:
     branches:
       - master
-permissions: write-all
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
   docs:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
 
       - uses: pnpm/action-setup@v6
         with:
           version: 10
-      
+
       - uses: actions/setup-node@v6
         with:
-          registry-url: "https://registry.npmjs.org/"
           # Avoid prerelease builds being picked up by `latest`.
           node-version: '24'
           cache: 'pnpm'
@@ -29,16 +37,13 @@ jobs:
       - name: 构建
         run: pnpm build
 
-      - name: 准备 Pages 目录
-        run: |
-          rm -rf .pages
-          mkdir -p .pages/docs
-          cp -R dist/. .pages/docs/
-          touch .pages/docs/.nojekyll
+      - uses: actions/configure-pages@v6
 
-      - uses: crazy-max/ghaction-github-pages@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
-          target_branch: docs
-          build_dir: ./.pages
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The artifact root becomes the site root, so upload `dist` directly
+          # (vite `base` is `/slate-vue3/`).
+          path: ./dist
+
+      - uses: actions/deploy-pages@v5
+        id: deployment
