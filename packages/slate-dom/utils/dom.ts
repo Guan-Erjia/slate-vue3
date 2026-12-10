@@ -67,7 +67,13 @@ export const isDOMElement = (value: any): value is DOMElement => {
 
 export const isDOMNode = (value: any): value is DOMNode => {
   const window = getDefaultView(value);
-  return !!window && value instanceof window.Node;
+  // Teleported nodes keep their original realm after adoption into an iframe.
+  return (
+    !!window &&
+    (value instanceof window.Node ||
+      (typeof globalThis.Node !== "undefined" &&
+        value instanceof globalThis.Node))
+  );
 };
 
 /**
