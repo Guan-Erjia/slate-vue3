@@ -1148,7 +1148,7 @@ export const Editable = defineComponent({
     );
 
     const placeHolderResizeHandler = (placeholderEl: HTMLElement | null) => {
-      if (placeholderEl && showPlaceholder) {
+      if (placeholderEl && showPlaceholder.value) {
         placeholderHeight.value = placeholderEl.getBoundingClientRect()?.height;
       } else {
         placeholderHeight.value = undefined;
