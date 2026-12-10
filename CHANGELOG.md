@@ -1,3 +1,17 @@
+# [2.5.0](https://github.com/Guan-Erjia/slate-vue3/compare/v_2.4.1...v_2.5.0) (2026-12-10)
+
+
+### Bug Fixes
+
+* modify the logic for identifying DOM nodes ([3064376](https://github.com/Guan-Erjia/slate-vue3/commit/3064376518ba660cb64fc1f5d9413ad181747736))
+* resize placeholder issue ([800f648](https://github.com/Guan-Erjia/slate-vue3/commit/800f648f62e1481515d2afc290c7b138f9fabbc8))
+* update slate-react changes ([a8024e6](https://github.com/Guan-Erjia/slate-vue3/commit/a8024e6c563bba5c440fd0e81a47a9963f74cb43))
+
+
+### Features
+
+* update dependences ([98cf9cf](https://github.com/Guan-Erjia/slate-vue3/commit/98cf9cf01d33a2bbf1f5a0ff62ba424d29db9634))
+
 ## [2.4.1](https://github.com/Guan-Erjia/slate-vue3/compare/v_2.4.0...v_2.4.1) (2026-11-23)
 
 
