@@ -170,6 +170,11 @@ export const EXAMPLE_RECORD: RouteRecordRaw[] = [
     component: () => import("./pages/examples/images/index.vue"),
   },
   {
+    name: "inline-void-input",
+    path: "inline-void-input",
+    component: () => import("./pages/examples/inline-void-input/index.vue"),
+  },
+  {
     name: "inlines",
     path: "inlines",
     component: () => import("./pages/examples/inlines/index.vue"),

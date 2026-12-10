@@ -205,6 +205,7 @@ export const Editable = defineComponent({
     const restoreDOMContainer = ref<HTMLDivElement | null>(null);
     const previousChildren = shallowRef(editor.children);
     const previousSelection = shallowRef(editor.selection);
+    const lastDOMSelection = shallowRef<Range | null>(null);
     const pendingInputScroll = ref(false);
     const pendingNavigationScroll = ref(false);
     const deferredOperations = shallowRef<Array<() => void>>([]);
@@ -281,6 +282,14 @@ export const Editable = defineComponent({
      */
     // eslint-disable-next-line prefer-const
     let androidManager: AndroidInputManager | null | undefined;
+
+    const selectFromDOM = (range: Range) => {
+      Transforms.select(editor, range);
+      lastDOMSelection.value =
+        editor.selection && Range.equals(editor.selection, range)
+          ? editor.selection
+          : null;
+    };
 
     // Listen on the native `selectionchange` event to be able to update any time
     // the selection changes. This is required because React's `onSelect` is leaky
@@ -367,12 +376,13 @@ export const Editable = defineComponent({
 
               if (
                 isCaretOutsideText &&
+                activeElement === el &&
                 editor.selection &&
                 Range.equals(range, editor.selection)
               ) {
                 restoreDomSelection(editor, domSelection, state);
               } else {
-                Transforms.select(editor, range);
+                selectFromDOM(range);
               }
             } else {
               androidManager?.handleUserSelect(range);
@@ -404,12 +414,47 @@ export const Editable = defineComponent({
       scheduleOnDOMSelectionChange,
     });
 
+    const readUnsyncedSelection = (domSelection: Selection | null) => {
+      if (
+        !domSelection ||
+        state.isUpdatingSelection ||
+        state.isDraggingInternally ||
+        DOMEditor.isComposing(editor) ||
+        androidManager?.hasPendingChanges() ||
+        androidManager?.isFlushing() ||
+        IS_NODE_MAP_DIRTY.get(editor)
+      ) {
+        return null;
+      }
+
+      if (
+        !DOMEditor.hasSelectableTarget(editor, domSelection.anchorNode) ||
+        !DOMEditor.hasTarget(editor, domSelection.focusNode)
+      ) {
+        return null;
+      }
+
+      const range = DOMEditor.toSlateRange(editor, domSelection, {
+        exactMatch: false,
+        suppressThrow: true,
+      });
+
+      return range ? { range, basedOn: editor.selection } : null;
+    };
+
     const editorVersion = useEditorVersion();
     const flushDeferred = useFlushDeferredSelectorsOnRender();
     onUpdated(flushDeferred);
     const renderProps = useRenderProps();
+    const renderVersion = ref(0);
+    onMounted(() => {
+      flushDeferred();
+    });
+    onUpdated(() => {
+      renderVersion.value++;
+    });
     watch(
-      [() => editorVersion.value, () => renderProps.decorate],
+      [() => editorVersion.value, () => renderProps.decorate, renderVersion],
       (_version, _previousVersion, onCleanup) => {
         nextTick(() => {
           flushDeferred();
@@ -420,12 +465,19 @@ export const Editable = defineComponent({
         pendingInputScroll.value = false;
         const scrollForNavigation = pendingNavigationScroll.value;
         pendingNavigationScroll.value = false;
+        const contentChanged = previousChildren.value !== editor.children;
         const selectionChangedByInput =
-          ((scrollForInput && previousChildren.value !== editor.children) ||
-            scrollForNavigation) &&
+          ((scrollForInput && contentChanged) || scrollForNavigation) &&
           !!selection &&
           (!previousSelection.value ||
             !Range.equals(previousSelection.value, selection));
+        const canReadNewerDOMSelection =
+          !IS_ANDROID &&
+          !contentChanged &&
+          !!selection &&
+          (selection === previousSelection.value ||
+            selection === lastDOMSelection.value);
+
         previousChildren.value = editor.children;
         previousSelection.value = selection;
         const root = DOMEditor.findDocumentOrShadowRoot(editor);
@@ -515,14 +567,22 @@ export const Editable = defineComponent({
           // but Slate's value is not being updated through any operation
           // and thus it doesn't transform selection on its own
           if (selection && !DOMEditor.hasRange(editor, selection)) {
-            editor.selection = DOMEditor.toSlateRange(editor, domSelection, {
-              exactMatch: false,
-              suppressThrow: true,
-            });
+            editor.selection = DOMEditor.resolveSlateRange(
+              editor,
+              domSelection,
+            );
             return;
           }
-
-          const pending = state.pendingSelection;
+          // The live selection may have advanced again before selectionchange
+          // fires. Respect it when no content or programmatic selection changed.
+          const pending =
+            !forceChange &&
+            canReadNewerDOMSelection &&
+            root.activeElement === editorElement &&
+            isInSlateText(anchorNode) &&
+            isInSlateText(focusNode)
+              ? (readUnsyncedSelection(domSelection) ?? state.pendingSelection)
+              : state.pendingSelection;
           state.pendingSelection = null;
 
           if (
@@ -531,7 +591,7 @@ export const Editable = defineComponent({
             pending.basedOn === selection &&
             !(selection && Range.equals(pending.range, selection))
           ) {
-            Transforms.select(editor, pending.range);
+            selectFromDOM(pending.range);
             return;
           }
 
@@ -1031,43 +1091,6 @@ export const Editable = defineComponent({
     // <textarea> elements are appended to the DOM, causing
     // `editor.selection` to be overwritten in some circumstances.
     // (2025/01/16) https://issues.chromium.org/issues/389368412
-    const readUnsyncedSelection = () => {
-      if (
-        state.isUpdatingSelection ||
-        state.isDraggingInternally ||
-        DOMEditor.isComposing(editor) ||
-        androidManager?.hasPendingChanges() ||
-        androidManager?.isFlushing() ||
-        IS_NODE_MAP_DIRTY.get(editor)
-      ) {
-        return null;
-      }
-
-      const domSelection = getSelection(
-        DOMEditor.findDocumentOrShadowRoot(editor),
-      );
-
-      if (
-        !domSelection ||
-        !(
-          DOMEditor.hasEditableTarget(editor, domSelection.anchorNode) ||
-          DOMEditor.isTargetInsideNonReadonlyVoid(
-            editor,
-            domSelection.anchorNode,
-          )
-        ) ||
-        !DOMEditor.hasTarget(editor, domSelection.focusNode)
-      ) {
-        return null;
-      }
-
-      const range = DOMEditor.toSlateRange(editor, domSelection, {
-        exactMatch: false,
-        suppressThrow: true,
-      });
-
-      return range ? { range, basedOn: editor.selection } : null;
-    };
 
     const onSelectionChange = ({ target }: Event) => {
       const targetElement = target instanceof HTMLElement ? target : null;
@@ -1075,7 +1098,8 @@ export const Editable = defineComponent({
       if (targetTagName === "INPUT" || targetTagName === "TEXTAREA") {
         return;
       }
-      state.pendingSelection = readUnsyncedSelection();
+      const root = DOMEditor.findDocumentOrShadowRoot(editor);
+      state.pendingSelection = readUnsyncedSelection(getSelection(root));
       scheduleOnDOMSelectionChange();
     };
     const clearTabbing = () => {
