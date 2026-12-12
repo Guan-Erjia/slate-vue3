@@ -1,3 +1,5 @@
+## [2.5.1](https://github.com/Guan-Erjia/slate-vue3/compare/v_2.5.0...v_2.5.1) (2026-12-12)
+
 # [2.5.0](https://github.com/Guan-Erjia/slate-vue3/compare/v_2.4.1...v_2.5.0) (2026-12-10)
 
 
