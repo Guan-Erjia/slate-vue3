@@ -1,4 +1,4 @@
-> Get the current editor selection from the context
+> Subscribe to a value derived from the editor state
 
 ```typescript
 import { useSlateSelector } from "slate-vue3";
