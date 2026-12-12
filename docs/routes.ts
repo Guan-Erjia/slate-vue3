@@ -67,6 +67,11 @@ export const HOOKS_RECORD: RouteRecordRaw[] = [
     path: "use-inherit-ref",
     component: () => import("./pages/hooks/use-inherit-ref.vue"),
   },
+  {
+    name: "use-slate-selector",
+    path: "use-slate-selector",
+    component: () => import("./pages/hooks/use-slate-selector.vue"),
+  },
 ];
 
 export const PACKAGES_RECORD: RouteRecordRaw[] = [

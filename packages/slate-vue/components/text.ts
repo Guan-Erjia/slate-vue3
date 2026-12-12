@@ -86,6 +86,7 @@ export const TextComp = defineComponent({
     );
 
     return () => {
+      const key = DOMEditor.findKey(editor, props.text).id;
       return renderProps.renderText({
         text: props.text,
         attributes: renderTextAttributes,
@@ -96,7 +97,7 @@ export const TextComp = defineComponent({
             isLast: props.isLast && i === decoratedLeaves.value.length - 1,
             leafPosition: leaf.position,
             parent: parent.value,
-            key: `${props.text.text}-${leaf.position?.end}-${leaf.position?.start}`,
+            key: `${key}-${i}`,
           }),
         ),
       });

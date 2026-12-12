@@ -1,15 +1,25 @@
 import { Editor, Node, Path, Text, Element } from "slate";
-import { DOMEditor, IS_FIREFOX, MARK_PLACEHOLDER_SYMBOL } from "slate-vue3/dom";
-import { defineComponent, h, VNodeRef } from "vue";
+import {
+  DOMEditor,
+  getSelection,
+  IS_ANDROID,
+  IS_COMPOSING,
+  IS_FIREFOX,
+  MARK_PLACEHOLDER_SYMBOL,
+} from "slate-vue3/dom";
+import { defineComponent, h, onMounted, onUpdated, ref, watch } from "vue";
 import { useEditor } from "../hooks/use-editor";
+import { useRenderProps } from "../render/fn";
 
 export const StringComp = defineComponent({
   name: "slate-string",
   props: ["leaf", "text", "isLast", "parent"],
   setup(props: { leaf: Text; text: Text; isLast: boolean; parent: Element }) {
     const editor = useEditor();
+    let textRenderRevision = 0;
 
     return () => {
+      const renderRevision = textRenderRevision++;
       const isMarkPlaceholder = Boolean(props.leaf[MARK_PLACEHOLDER_SYMBOL]);
       // COMPAT: Render text inside void nodes with a zero-width space.
       // So the node can contain selection but the text is not visible.
@@ -48,45 +58,101 @@ export const StringComp = defineComponent({
       // COMPAT: Browsers will collapse trailing new lines at the end of blocks,
       // so we need to add an extra trailing new lines to prevent that.
       if (props.isLast && props.leaf.text.endsWith("\n")) {
-        return TextString({
+        return h(TextString, {
           isTrailing: true,
+          renderRevision,
           text: props.leaf.text,
         });
       }
-      return TextString({ text: props.leaf.text });
+      return h(TextString, {
+        renderRevision,
+        text: props.leaf.text,
+      });
     };
   },
 });
 
-const TextString = (props: { text: string; isTrailing?: boolean }) => {
-  const setRef: VNodeRef = (el) => {
-    if (!el) return;
-    const span = el as HTMLSpanElement;
+const TextString = defineComponent({
+  name: "slate-text-string",
+  props: ["text", "isTrailing", "renderRevision"],
+  setup(props: { text: string; isTrailing?: boolean; renderRevision: number }) {
+    const editor = useEditor();
+    const renderProps = useRenderProps();
+    const spanRef = ref<HTMLSpanElement | null>(null);
 
-    if (IS_FIREFOX) {
-      span.toggleAttribute("data-slate-trailing", !!props.isTrailing);
-    }
+    const getTextContent = () => {
+      return `${props.text ?? ""}${props.isTrailing ? "\n" : ""}`;
+    };
+    const initialText = getTextContent();
+    let previousText = initialText;
 
-    const textNode = span.firstChild;
-    if (
-      IS_FIREFOX &&
-      props.isTrailing &&
-      span.childNodes.length === 1 &&
-      textNode?.nodeType === 3
-    ) {
-      (textNode as globalThis.Text).splitText(props.text.length);
-    }
-  };
+    // This is the actual text rendering boundary where we interface with the DOM
+    // The text is not rendered as part of the virtual DOM, as since we handle basic character insertions natively,
+    // updating the DOM is not a one way dataflow anymore. What we need here is not reconciliation and diffing
+    // with previous version of the virtual DOM, but rather diffing with the actual DOM element, and replace the DOM <span> content
+    // exactly if and only if its current content does not match our current virtual DOM.
+    // Otherwise the DOM TextNode would always be replaced by React as the user types, which interferes with native text features,
+    // eg makes native spellcheck opt out from checking the text node.
 
-  return h(
-    "span",
-    {
-      "data-slate-string": true,
-      ref: setRef,
-    },
-    `${props.text ?? ""}${props.isTrailing ? "\n" : ""}`,
-  );
-};
+    // useLayoutEffect: updating our span before browser paint
+    const effectFn = () => {
+      // null coalescing text to make sure we're not outputing "null" as a string in the extreme case it is nullish at runtime
+      const textWithTrailing = getTextContent();
+      const textChanged = previousText !== textWithTrailing;
+      previousText = textWithTrailing;
+
+      if (spanRef.value && spanRef.value.textContent !== textWithTrailing) {
+        // Preserve the browser-owned text while composing in this leaf. Android
+        // buffers input as pending diffs, so its DOM can run ahead of model edits.
+        if (IS_COMPOSING.get(editor) && (IS_ANDROID || !textChanged)) {
+          const selection = getSelection(
+            DOMEditor.findDocumentOrShadowRoot(editor),
+          );
+          const composingNode = selection?.anchorNode;
+          if (composingNode && spanRef.value.contains(composingNode)) {
+            return;
+          }
+        }
+
+        spanRef.value.textContent = textWithTrailing;
+      }
+
+      if (IS_FIREFOX) {
+        spanRef.value?.toggleAttribute(
+          "data-slate-trailing",
+          !!props.isTrailing,
+        );
+      }
+
+      const textNode = spanRef.value?.firstChild;
+      if (
+        IS_FIREFOX &&
+        props.isTrailing &&
+        spanRef.value?.childNodes.length === 1 &&
+        textNode?.nodeType === 3
+      ) {
+        (textNode as globalThis.Text).splitText(props.text.length);
+      }
+      // intentionally not specifying dependencies, so that this effect runs on every render
+      // as this effectively replaces "specifying the text in the virtual DOM under the <span> below" on each render
+    };
+
+    onMounted(effectFn);
+    onUpdated(effectFn);
+    watch(() => [props.text, props.isTrailing], effectFn);
+    watch(() => renderProps.renderLeaf, effectFn, { flush: "post" });
+
+    return () =>
+      h(
+        "span",
+        {
+          "data-slate-string": true,
+          ref: spanRef,
+        },
+        initialText,
+      );
+  },
+});
 
 const ZeroWidthString = (props: {
   length?: number;
@@ -107,7 +173,7 @@ const ZeroWidthString = (props: {
     "data-slate-mark-placeholder"?: boolean;
   } = {
     "data-slate-zero-width": props.isLineBreak ? "n" : "z",
-    "data-slate-length": length,
+    "data-slate-length": props.length || 0,
   };
 
   if (props.isMarkPlaceholder) {

@@ -58,7 +58,7 @@
     "scroll-into-view-if-needed": "^3.2.1"
   },
   "peerDependencies": {
-    "slate": "^0.147.4",
+    "slate": "^0.147.8",
     "vue": "^3.0.0"
   },
   "devDependencies": {
