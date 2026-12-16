@@ -2,11 +2,9 @@ import { Ancestor, DecoratedRange, Editor, Node, Element } from "slate";
 import {
   DOMEditor,
   IS_NODE_MAP_DIRTY,
-  isElementDecorationsEqual,
   Key,
   NODE_TO_INDEX,
   NODE_TO_PARENT,
-  splitDecorationsByChild,
 } from "slate-vue3/dom";
 import { defineComponent, h, renderList, VNode } from "vue";
 import { ElementComp } from "../components/element";
@@ -15,6 +13,7 @@ import { ChunkTreeComp } from "../components/chunk";
 import { useEditor } from "../hooks/use-editor";
 import { getChunkTreeForNode } from "../chunking";
 import { useRenderProps } from "../render/fn";
+import { useDecorationsByChild } from "../hooks/use-decirations-by-child";
 
 /**
  * Children.
@@ -33,7 +32,8 @@ export const ChildrenComp = defineComponent({
       ? null
       : editor.getChunkSize(props.element);
 
-    let _mutableDecorationsByChild: DecoratedRange[][] = [];
+    const decorationsByChild = useDecorationsByChild(props);
+
     return () => {
       IS_NODE_MAP_DIRTY.set(editor, false);
 
@@ -44,35 +44,11 @@ export const ChildrenComp = defineComponent({
       ): VNode => {
         const key = cachedKey ?? DOMEditor.findKey(editor, n);
         return h(ElementComp, {
-          decorations: _mutableDecorationsByChild[i],
+          decorations: decorationsByChild.value.decorationsByChild[i],
           element: n,
           key: key.id,
         });
       };
-      const decorationsByChild = splitDecorationsByChild(
-        editor,
-        props.element,
-        props.decorations,
-      );
-
-      const childrenToRedecorate: number[] = [];
-
-      const mutableDecorationsByChild: DecoratedRange[][] = Array.from({
-        length: decorationsByChild.length,
-      });
-
-      for (let i = 0; i < decorationsByChild.length; i++) {
-        const nextDecorations = decorationsByChild[i];
-        const previousDecorations = _mutableDecorationsByChild[i];
-        if (isElementDecorationsEqual(previousDecorations, nextDecorations)) {
-          mutableDecorationsByChild[i] = previousDecorations;
-        } else {
-          mutableDecorationsByChild[i] = nextDecorations;
-          childrenToRedecorate.push(i);
-        }
-      }
-
-      _mutableDecorationsByChild = mutableDecorationsByChild;
 
       if (isBlock || chunkSize === null) {
         return renderList(props.element.children, (n, i): VNode => {
@@ -86,14 +62,14 @@ export const ChildrenComp = defineComponent({
             ? h(TextComp, {
                 text: n,
                 key: key.id,
-                decorations: mutableDecorationsByChild[i],
+                decorations: decorationsByChild.value.decorationsByChild[i],
                 isLast: i === props.element.children.length - 1,
                 parent: props.element,
               })
             : h(ElementComp, {
                 element: n,
                 key: key.id,
-                decorations: mutableDecorationsByChild[i],
+                decorations: decorationsByChild.value.decorationsByChild[i],
               });
         });
       }
@@ -101,7 +77,7 @@ export const ChildrenComp = defineComponent({
       const chunkTree = getChunkTreeForNode(editor, props.element, {
         reconcile: {
           chunkSize,
-          rerenderChildren: childrenToRedecorate,
+          rerenderChildren: decorationsByChild.value.childrenToRedecorate,
           onInsert: (n, i) => {
             NODE_TO_INDEX.set(n, i);
             NODE_TO_PARENT.set(n, props.element);

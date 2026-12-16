@@ -14,8 +14,8 @@ import {
   Slate,
 } from "slate-vue3";
 import { render } from "@testing-library/vue";
-import { h, nextTick, shallowRef } from "vue";
-import { describe, expect, it } from "vitest";
+import { h, nextTick, ref, shallowRef } from "vue";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 const renderLeaf = ({ leaf, attributes, children }: RenderLeafProps) => {
   const decorations = Object.keys(Node.extractProps(leaf)).sort();
@@ -411,6 +411,95 @@ describe("decorations", () => {
     });
 
     describe("redecorating", () => {
+      afterEach(() => vi.restoreAllMocks());
+
+      describe("decorations", () => {
+        it("skips splitting empty decorations when typing leaves the child count unchanged", async () => {
+          const editor = createReactiveEditor();
+          const initialValue = [{ children: [{ text: "a" }] }, ...otherNodes()];
+          const slateDom =
+            await vi.importActual<typeof import("slate-vue3/dom")>(
+              "slate-vue3/dom",
+            );
+          const split = vi.spyOn(slateDom, "splitDecorationsByChild");
+
+          render(Slate, {
+            props: { editor, initialValue, renderLeaf },
+            slots: {
+              default: h(Editable),
+            },
+          });
+          split.mockClear();
+          Transforms.insertText(editor, "b", {
+            at: { path: [0, 0], offset: 1 },
+          });
+
+          await nextTick();
+
+          expect(getDecoratedLeaves(editor, [0, 0])).toEqual([
+            { text: "ab", decorations: [] },
+          ]);
+          expect(split.mock.calls.some(([, node]) => node === editor)).toBe(
+            false,
+          );
+        });
+
+        it("updates empty child decorations as ranges and children change", async () => {
+          const editor = createReactiveEditor();
+          const initialValue = [{ children: [{ text: "a" }] }, ...otherNodes()];
+
+          const bold = ref(false);
+
+          render(Slate, {
+            props: {
+              editor,
+              initialValue,
+              renderLeaf,
+              decorate: decoratePaths(editor, [
+                {
+                  path: [],
+                  decorations: () =>
+                    bold.value
+                      ? [{ ...Editor.range(editor, [0]), bold: true }]
+                      : [],
+                },
+              ]),
+            },
+            slots: { default: h(Editable) },
+          });
+
+          bold.value = true;
+          await nextTick();
+          expect(getDecoratedLeaves(editor, [0, 0])).toEqual([
+            { text: "a", decorations: ["bold"] },
+          ]);
+
+          bold.value = false;
+          await nextTick();
+          expect(getDecoratedLeaves(editor, [0, 0])).toEqual([
+            { text: "a", decorations: [] },
+          ]);
+
+          const index = initialValue.length;
+          Transforms.insertNodes(
+            editor,
+            { children: [{ text: "b" }] },
+            { at: [index] },
+          );
+          await nextTick();
+          expect(getDecoratedLeaves(editor, [index, 0])).toEqual([
+            { text: "b", decorations: [] },
+          ]);
+
+          // 删除首节点
+          await Transforms.removeNodes(editor, { at: [0] });
+          await nextTick();
+          expect(getDecoratedLeaves(editor, [index - 1, 0])).toEqual([
+            { text: "b", decorations: [] },
+          ]);
+        });
+      });
+
       it("redecorates when only the decoration paths change", async () => {
         const editor = createEditor();
         const initialValue = () => [
