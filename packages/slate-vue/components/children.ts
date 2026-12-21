@@ -2,6 +2,8 @@ import { Ancestor, DecoratedRange, Editor, Node, Element } from "slate";
 import {
   DOMEditor,
   IS_NODE_MAP_DIRTY,
+  isElementDecorationsEqual,
+  isTextDecorationsEqual,
   Key,
   NODE_TO_INDEX,
   NODE_TO_PARENT,
@@ -33,6 +35,31 @@ export const ChildrenComp = defineComponent({
       : editor.getChunkSize(props.element);
 
     const decorationsByChild = useDecorationsByChild(props);
+    const decorationCache = new WeakMap<
+      Key,
+      { isText: boolean; decorations: DecoratedRange[] }
+    >();
+
+    const stableDecorations = (
+      key: Key,
+      decorations: DecoratedRange[],
+      isText: boolean,
+    ) => {
+      const previous = decorationCache.get(key);
+      const equals = isText
+        ? isTextDecorationsEqual
+        : isElementDecorationsEqual;
+      if (
+        previous &&
+        previous.isText === isText &&
+        equals(previous.decorations, decorations)
+      ) {
+        return previous.decorations;
+      }
+
+      decorationCache.set(key, { isText, decorations });
+      return decorations;
+    };
 
     return () => {
       IS_NODE_MAP_DIRTY.set(editor, false);
@@ -44,7 +71,11 @@ export const ChildrenComp = defineComponent({
       ): VNode => {
         const key = cachedKey ?? DOMEditor.findKey(editor, n);
         return h(ElementComp, {
-          decorations: decorationsByChild.value.decorationsByChild[i],
+          decorations: stableDecorations(
+            key,
+            decorationsByChild.value.decorationsByChild[i],
+            false,
+          ),
           element: n,
           key: key.id,
         });
@@ -62,14 +93,22 @@ export const ChildrenComp = defineComponent({
             ? h(TextComp, {
                 text: n,
                 key: key.id,
-                decorations: decorationsByChild.value.decorationsByChild[i],
+                decorations: stableDecorations(
+                  key,
+                  decorationsByChild.value.decorationsByChild[i],
+                  true,
+                ),
                 isLast: i === props.element.children.length - 1,
                 parent: props.element,
               })
             : h(ElementComp, {
                 element: n,
                 key: key.id,
-                decorations: decorationsByChild.value.decorationsByChild[i],
+                decorations: stableDecorations(
+                  key,
+                  decorationsByChild.value.decorationsByChild[i],
+                  false,
+                ),
               });
         });
       }

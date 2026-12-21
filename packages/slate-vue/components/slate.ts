@@ -48,6 +48,10 @@ import {
   SLATE_INNER_SELECTOR_CONTEXT,
   useSelectorContext,
 } from "../hooks/use-slate-selector";
+import {
+  SLATE_INNER_DECORATE_CONTEXT,
+  useDecorateContext,
+} from "../hooks/use-decorations";
 
 export const Slate = defineComponent({
   name: "slate-editor",
@@ -182,6 +186,8 @@ export const Slate = defineComponent({
       useSelectorContext();
 
     provide(SLATE_INNER_SELECTOR_CONTEXT, selectorContext);
+    const decorateContext = useDecorateContext(props);
+    provide(SLATE_INNER_DECORATE_CONTEXT, decorateContext);
 
     const onContextChange = (options?: { operation?: Operation }) => {
       const changed = editor.operations.some(

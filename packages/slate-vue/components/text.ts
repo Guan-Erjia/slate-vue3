@@ -9,7 +9,6 @@ import {
   h,
   defineComponent,
   renderList,
-  onUpdated,
   computed,
   shallowRef,
   watch,
@@ -56,8 +55,7 @@ export const TextComp = defineComponent({
     // a wrong position.
 
     const KEY_TO_ELEMENT = EDITOR_TO_KEY_TO_ELEMENT.get(editor);
-    const { decorations, update } = useDecorations(props);
-    onUpdated(update);
+    const decorations = useDecorations(props);
 
     // Vue has no `React.memo` comparator, so mirror the one slate-react uses
     // for its `Text` component: reuse the previous `parent` when the recreated

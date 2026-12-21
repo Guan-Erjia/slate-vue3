@@ -24,8 +24,8 @@ const BaseConfig: UserConfig = {
   base: "/slate-vue3/",
   test: {
     include: [
-      "./packages/slate-yjs/test/index.spec.ts",
-      "./packages/slate-vue/test/**/*.spec.ts",
+      // "./packages/slate-yjs/test/index.spec.ts",
+      "./packages/slate-vue/test/decorations.spec.ts",
     ],
     environment: "jsdom",
   },

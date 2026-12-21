@@ -12,12 +12,10 @@ import {
 } from "slate-vue3/dom";
 import { TextComp } from "./text";
 import {
-  computed,
   defineComponent,
   h,
   HTMLAttributes,
   nextTick,
-  onUpdated,
   provide,
   VNodeRef,
   watch,
@@ -143,13 +141,7 @@ export const ElementComp = defineComponent({
     );
 
     const renderProps = useRenderProps();
-    const { decorations, update } = useDecorations(props);
-    onUpdated(update);
-
-    const decorationsProps = computed(() => [
-      ...props.decorations,
-      ...decorations.value,
-    ]);
+    const decorationsProps = useDecorations(props);
 
     return () => {
       const isInline = editor.isInline(props.element);
