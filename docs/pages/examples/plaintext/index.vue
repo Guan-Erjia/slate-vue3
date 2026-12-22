@@ -18,6 +18,9 @@ editor.children = initialValue;
 
 <template>
   <Slate :editor>
-    <Editable placeholder="Enter some plain text..." />
+    <Editable
+      aria-label="Plain text editor"
+      placeholder="Enter some plain text..."
+    />
   </Slate>
 </template>

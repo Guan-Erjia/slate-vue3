@@ -8,14 +8,6 @@ const initialValue: Descendant[] = [
     type: "paragraph",
     children: [{ text: "This Editor is rendered within a nested Shadow DOM." }],
   },
-  {
-    type: "paragraph",
-    children: [{ text: "This Editor is rendered within a nested Shadow DOM." }],
-  },
-  {
-    type: "paragraph",
-    children: [{ text: "This Editor is rendered within a nested Shadow DOM." }],
-  },
 ];
 
 const editor = withHistory(withVue(createVueEditor()));
