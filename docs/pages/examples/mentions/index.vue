@@ -6,7 +6,8 @@ import {
   useInheritRef,
   type RenderElementProps,
   type RenderLeafProps,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { Descendant, Editor, Element, Range, Transforms } from "slate";
 import { DOMEditor } from "slate-vue3/dom";
@@ -110,7 +111,7 @@ const renderLeaf = (props: RenderLeafProps) => {
   return h("span", attributes, children);
 };
 
-const editor = withHistory(withMentions(createReactiveEditor()));
+const editor = withHistory(withMentions(withVue(createVueEditor())));
 editor.children = initialValue;
 const target = ref<Range>();
 const index = ref(0);

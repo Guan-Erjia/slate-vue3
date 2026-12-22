@@ -1,10 +1,11 @@
 import { Descendant, Transforms } from "slate";
 import { describe, expect, test, vi } from "vitest";
 import {
-  createReactiveEditor,
+  withVue,
   Editable,
   RenderElementProps,
   Slate,
+  createVueEditor,
 } from "slate-vue3";
 import { h } from "vue";
 import { fireEvent, render } from "@testing-library/vue";
@@ -35,7 +36,7 @@ describe("slate-react", () => {
   describe("Editable", () => {
     describe("deleting a selected void", () => {
       const setup = async () => {
-        const editor = createReactiveEditor();
+        const editor = withVue(createVueEditor());
         editor.isVoid = (element: any) => (element as any).void === true;
 
         const initialValue: Descendant[] = [

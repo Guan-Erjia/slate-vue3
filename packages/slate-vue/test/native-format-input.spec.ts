@@ -2,7 +2,7 @@ import { render } from "@testing-library/vue";
 import { h, nextTick } from "vue";
 import { describe, test, expect } from "vitest";
 import { Transforms, type Descendant } from "slate";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { DOMEditor } from "slate-vue3/dom";
 
 Object.defineProperty(HTMLElement.prototype, "isContentEditable", {
@@ -20,7 +20,7 @@ const initialValue: Descendant[] = [
 ];
 
 const renderEditor = () => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.children = initialValue;
   render(Slate, {
     props: {

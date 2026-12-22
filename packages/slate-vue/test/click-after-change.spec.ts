@@ -1,7 +1,7 @@
 import { cleanup, render, fireEvent } from "@testing-library/vue";
 import { h, nextTick } from "vue";
 import { afterEach, describe, it, expect } from "vitest";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { DOMEditor } from "slate-vue3/dom";
 import { Editor, Element, Transforms, type Descendant } from "slate";
 
@@ -11,7 +11,7 @@ describe("clicking inside the editor", () => {
   });
 
   it("ignores a click whose handler already replaced the clicked element", async () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
 
     const initialValue: Descendant[] = [
       { type: "code", lang: "js", children: [{ text: "x" }] } as Element,
@@ -57,7 +57,7 @@ describe("clicking inside the editor", () => {
   });
 
   it("ignores a click whose handler already replaced the clicked text", async () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
 
     const initialValue: Descendant[] = [
       { children: [{ text: "ab" }] } as Element,

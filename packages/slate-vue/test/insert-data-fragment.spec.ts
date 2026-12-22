@@ -1,12 +1,12 @@
 import { Descendant, Node } from "slate";
-import { createReactiveEditor } from "slate-vue3";
+import { createVueEditor, withVue } from "slate-vue3";
 import { describe, test, expect } from "vitest";
 
 const dataTransfer = (data: Record<string, string>) =>
   ({ getData: (type: string) => data[type] ?? "" }) as unknown as DataTransfer;
 
 const setup = () => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.children = [
     { type: "paragraph", children: [{ text: "" }] } as Descendant,
   ];

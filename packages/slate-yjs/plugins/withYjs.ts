@@ -12,7 +12,7 @@ import {
   slatePointToRelativePosition,
 } from "../utils/position";
 import { assertDocumentAttachment } from "../utils/yjs";
-import { ReactiveEditor } from "slate-vue3";
+import { VueEditor } from "slate-vue3";
 
 type LocalChange = {
   op: Operation;
@@ -27,7 +27,7 @@ const ORIGIN: WeakMap<Editor, unknown> = new WeakMap();
 const LOCAL_CHANGES: WeakMap<Editor, LocalChange[]> = new WeakMap();
 const CONNECTED: WeakSet<Editor> = new WeakSet();
 
-export type YjsEditor = ReactiveEditor & {
+export type YjsEditor = VueEditor & {
   sharedRoot: Y.XmlText;
 
   localOrigin: unknown;

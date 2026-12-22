@@ -1,9 +1,10 @@
 import { Descendant, Transforms } from "slate";
 import {
-  createReactiveEditor,
+  withVue,
   Editable,
   Slate,
   type RenderLeafProps,
+  createVueEditor,
 } from "slate-vue3";
 import { IS_FOCUSED } from "slate-vue3/dom";
 import { render } from "@testing-library/vue";
@@ -22,7 +23,7 @@ Object.defineProperty(HTMLElement.prototype, "isContentEditable", {
 const initialValue: Descendant[] = [{ children: [{ text: "hello world" }] }];
 
 const setup = async (replaceLeaf = false) => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   const revision = ref(0);
   const renderLeaf = ({ attributes, children }: RenderLeafProps) =>
     h(replaceLeaf && revision.value ? "em" : "span", attributes, children);

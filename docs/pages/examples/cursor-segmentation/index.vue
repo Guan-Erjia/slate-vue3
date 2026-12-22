@@ -3,7 +3,8 @@ import {
   Slate,
   Editable,
   RenderLeafProps,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { h } from "vue";
 import { Descendant, NodeEntry, DecoratedRange, Node, Path } from "slate";
@@ -42,7 +43,7 @@ const renderLeaf = ({ attributes, children, leaf }: RenderLeafProps) =>
     children,
   );
 
-const editor = withHistory(createReactiveEditor());
+const editor = withHistory(withVue(createVueEditor()));
 editor.children = initialValue;
 const decorate = ([node, path]: NodeEntry): DecoratedRange[] => {
   const ranges: DecoratedRange[] = [];

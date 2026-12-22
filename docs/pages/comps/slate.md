@@ -18,13 +18,13 @@ interface SlateComponentProps {
 
 ## editor
 
-You need to create a slate instance through the `createReactiveEditor` API and pass it into the component for context sharing through the **`top-level`** component
+You need to create a slate instance through the `withVue` API and pass it into the component for context sharing through the **`top-level`** component
 
 ```typescript
 import { Descendant } from "slate";
-import { createReactiveEditor } from "slate-vue3";
+import { createVueEditor, withVue } from "slate-vue3";
 
-const editor = createReactiveEditor();
+const editor = withVue(createVueEditor());
 ```
 
 ## renderElement
@@ -102,7 +102,7 @@ After the editor is split into chunks, the rendering content of each chunk can b
 export interface RenderChunkProps {
   highest: boolean;
   lowest: boolean;
-  children: any;
+  children: VNode;
   attributes: {
     "data-slate-chunk": true;
   };

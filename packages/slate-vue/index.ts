@@ -19,7 +19,6 @@ export { useSlateSelector } from "./hooks/use-slate-selector";
 export { createAndroidInputManager } from "./hooks/android-input-manager/android-input-manager";
 
 export { createVueEditor } from "./utils/createVueEditor";
-export { createReactiveEditor } from "./utils/createReactiveEditor";
 export { withVue } from "./plugin/with-vue";
 
 export { VueEditor } from "./plugin/vue-editor";

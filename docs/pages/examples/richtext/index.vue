@@ -4,7 +4,8 @@ import {
   Editable,
   type RenderElementProps,
   type RenderLeafProps,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { CSSProperties, h } from "vue";
 import Toolbar from "../../../components/Toolbar.vue";
@@ -68,9 +69,6 @@ const renderElement = ({
 
     case "bulleted-list":
       return h("ul", attributes, children);
-
-    case "heading-one":
-      return h("h1", attributes, children);
 
     case "heading":
       return h(`h${element.depth}`, attributes, children);
@@ -159,7 +157,7 @@ const withRichText = (editor: Editor) => {
   return editor;
 };
 
-const editor = withRichText(withHistory(createReactiveEditor()));
+const editor = withRichText(withHistory(withVue(createVueEditor())));
 editor.children = initialValue;
 </script>
 

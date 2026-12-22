@@ -1,6 +1,7 @@
 import { cleanup, render } from "@testing-library/vue";
 import { h } from "vue";
 import { afterEach, describe, expect, test } from "vitest";
+import { createVueEditor } from "../utils/createVueEditor";
 
 Object.defineProperty(window.navigator, "userAgent", {
   configurable: true,
@@ -8,7 +9,7 @@ Object.defineProperty(window.navigator, "userAgent", {
 });
 
 // Ensure the userAgent is set before loading slate-vue3/dom.
-const { createReactiveEditor, Editable, Slate } = await import("slate-vue3");
+const { withVue, Editable, Slate } = await import("slate-vue3");
 
 const { DOMEditor, IS_ANDROID } = await import("slate-vue3/dom");
 
@@ -17,7 +18,7 @@ afterEach(() => {
 });
 
 const renderDetachedText = () => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.children = [{ children: [{ text: "text" }] }];
 
   render(Slate, {

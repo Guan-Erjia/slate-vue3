@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Slate, Editable, createReactiveEditor } from "slate-vue3";
+import { Slate, Editable, withVue, createVueEditor } from "slate-vue3";
 import { withYHistory, withYjs, YjsEditor } from "slate-vue3/yjs";
 import { Editor, Transforms, type Descendant } from "slate";
 import { onMounted, onUnmounted } from "vue";
@@ -15,7 +15,7 @@ const props = defineProps<{
 }>();
 
 const editor = withYHistory(
-  withYjs(createReactiveEditor(), props.document.get("content", Y.XmlText)),
+  withYjs(withVue(createVueEditor()), props.document.get("content", Y.XmlText)),
 );
 editor.children = initialValue;
 

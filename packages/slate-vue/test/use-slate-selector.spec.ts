@@ -10,12 +10,12 @@ import {
 import { describe, expect, test, vi } from "vitest";
 import { isEqual } from "lodash-es";
 import { Transforms } from "slate";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { useSlateSelector } from "../hooks/use-slate-selector";
 
 describe("useSlateSelector", () => {
   test("should use equality function when selector changes", async () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     editor.children = [{ type: "block", children: [{ text: "test" }] }];
 
     const callback1 = vi.fn(() => []);
@@ -64,7 +64,7 @@ describe("useSlateSelector", () => {
   });
 
   test("discards queued updates when a deferred selector unmounts", async () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     const initialValue = [{ children: [{ text: "test" }] }];
     const activeSelector = vi.fn(() => false);
     const removedSelector = vi.fn(() => false);

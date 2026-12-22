@@ -8,7 +8,8 @@ import {
   Slate,
   Editable,
   RenderLeafProps,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { CSSProperties, h } from "vue";
 import Prism from "../../../utils/prism";
@@ -103,7 +104,7 @@ const decorate = ([node, path]: NodeEntry): DecoratedRange[] => {
   return ranges;
 };
 
-const editor = withHistory(createReactiveEditor());
+const editor = withHistory(withVue(createVueEditor()));
 editor.children = initialValue;
 
 const renderLeaf = (props: RenderLeafProps) => {

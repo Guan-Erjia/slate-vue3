@@ -3,7 +3,8 @@ import {
   Slate,
   Editable,
   type RenderElementProps,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { h } from "vue";
 import {
@@ -91,7 +92,7 @@ const renderElement = ({
       return h("p", attributes, children);
   }
 };
-const editor = withHistory(withLayout(createReactiveEditor()));
+const editor = withHistory(withLayout(withVue(createVueEditor())));
 editor.children = initialValue;
 </script>
 

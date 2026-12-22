@@ -4,7 +4,8 @@ import {
   Editable,
   type RenderElementProps,
   type RenderLeafProps,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { Editor, Node, Path, Transforms } from "slate";
 import {
@@ -140,7 +141,7 @@ const props = defineProps<{
 }>();
 
 const editor = withCursors(
-  withYHistory(withYjs(createReactiveEditor(), props.sharedType)),
+  withYHistory(withYjs(withVue(createVueEditor()), props.sharedType)),
   props.provider.awareness,
   {
     data: randomCursorData(),

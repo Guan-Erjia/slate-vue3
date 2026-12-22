@@ -1,7 +1,7 @@
 import { Editor, Transforms } from "slate";
 import { render } from "@testing-library/vue";
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { h, nextTick } from "vue";
 import { DOMEditor } from "slate-vue3/dom";
 
@@ -9,7 +9,7 @@ describe("slate-react", () => {
   describe("DOMEditor", () => {
     describe(".focus", () => {
       test("should set focus in top of document with no editor selection", async () => {
-        const editor = createReactiveEditor();
+        const editor = withVue(createVueEditor());
         const initialValue = [{ type: "block", children: [{ text: "test" }] }];
         editor.children = initialValue;
         const testSelection = {
@@ -40,7 +40,7 @@ describe("slate-react", () => {
       });
 
       test("should be able to call .focus without getting toDOMNode errors", async () => {
-        const editor = createReactiveEditor();
+        const editor = withVue(createVueEditor());
         const initialValue = [{ type: "block", children: [{ text: "test" }] }];
         editor.children = initialValue;
         const propagatedValue = [
@@ -80,7 +80,7 @@ describe("slate-react", () => {
       });
 
       test("should not trigger onValueChange when focus is called", async () => {
-        const editor = createReactiveEditor();
+        const editor = withVue(createVueEditor());
         const initialValue = [{ type: "block", children: [{ text: "test" }] }];
         editor.children = initialValue;
         const onChange = vi.fn();
@@ -126,7 +126,7 @@ describe("slate-react", () => {
       });
 
       const renderEditor = () => {
-        const editor = createReactiveEditor();
+        const editor = withVue(createVueEditor());
         editor.children = initialValue;
         render(Slate, {
           props: {

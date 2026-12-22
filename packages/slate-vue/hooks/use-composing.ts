@@ -1,8 +1,8 @@
 import { inject, type Ref } from "vue";
 import { SLATE_USE_COMPOSING } from "../utils/constants";
-import { ReactiveEditor } from "../utils/reactive-editor";
+import type { VueEditor } from "../plugin/vue-editor";
 
-export const EDITOR_TO_COMPOSING = new WeakMap<ReactiveEditor, boolean>();
+export const EDITOR_TO_COMPOSING = new WeakMap<VueEditor, boolean>();
 
 /**
  * Get the current `composing` state of the editor.

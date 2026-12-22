@@ -1,6 +1,6 @@
 import { render } from "@testing-library/vue";
 import { Descendant, Transforms } from "slate";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { describe, expect, test } from "vitest";
 import { defineComponent, h } from "vue";
 
@@ -24,8 +24,8 @@ const App = defineComponent({
 
 describe("Slate initialValue", () => {
   test("initializes a new editor passed to an already mounted Slate", () => {
-    const first = createReactiveEditor();
-    const second = createReactiveEditor();
+    const first = withVue(createVueEditor());
+    const second = withVue(createVueEditor());
     second.children = initialValue;
     const { rerender } = render(h(App, { editor: first }));
     rerender(h(App, { editor: second }));
@@ -34,7 +34,7 @@ describe("Slate initialValue", () => {
   });
 
   test("does not reset the same editor on rerender", () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     editor.children = initialValue;
 
     const { rerender } = render(h(App, { editor: editor }));
@@ -50,7 +50,7 @@ describe("Slate initialValue", () => {
   });
 
   test("resets the editor when Slate remounts", async () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     editor.children = initialValue;
 
     const { rerender } = render(h(App, { editor: editor }));

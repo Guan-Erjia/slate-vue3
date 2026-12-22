@@ -1,5 +1,5 @@
 import { Node } from "slate";
-import { createReactiveEditor } from "slate-vue3";
+import { createVueEditor, withVue } from "slate-vue3";
 import {
   applyStringDiff,
   EDITOR_TO_PENDING_DIFFS,
@@ -12,7 +12,7 @@ const removeWithPendingDiff = (
   offset: number,
   length: number,
 ) => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.children = [{ children: [{ text: "abcdefg" }] }];
   EDITOR_TO_PENDING_DIFFS.set(editor, [{ id: 0, path: [0, 0], diff }]);
 

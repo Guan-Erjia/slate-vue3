@@ -1,11 +1,15 @@
 import { debounce } from "lodash-es";
 import { Node } from "slate";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { createAndroidInputManager, createReactiveEditor } from "slate-vue3";
+import {
+  createAndroidInputManager,
+  createVueEditor,
+  withVue,
+} from "slate-vue3";
 import { DOMEditor, IS_NODE_MAP_DIRTY } from "slate-vue3/dom";
 
 const setup = (...texts: string[]) => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
 
   editor.children = texts.map((text) => ({ children: [{ text }] }));
 

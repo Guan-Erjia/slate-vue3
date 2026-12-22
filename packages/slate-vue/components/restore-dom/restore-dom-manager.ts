@@ -1,6 +1,6 @@
 import { isDOMElement, isTrackedMutation } from "slate-vue3/dom";
-import { ReactiveEditor } from "../../utils/reactive-editor";
 import { Ref } from "vue";
+import { VueEditor } from "../../plugin/vue-editor";
 
 export type RestoreDOMManager = {
   registerMutations: (mutations: MutationRecord[]) => void;
@@ -20,7 +20,7 @@ const changesOnlyPlaceholders = ({
 };
 
 export const createRestoreDomManager = (
-  editor: ReactiveEditor,
+  editor: VueEditor,
   receivedUserInput: Ref<boolean>,
 ): RestoreDOMManager => {
   let bufferedMutations: MutationRecord[] = [];

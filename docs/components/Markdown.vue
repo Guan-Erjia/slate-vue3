@@ -16,7 +16,8 @@ import {
   RenderElementProps,
   RenderLeafProps,
   useInheritRef,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { CSSProperties, h } from "vue";
 import Prism from "../utils/prism";
@@ -51,7 +52,7 @@ slateDescendant.forEach((node) => {
   }
 });
 
-const editor = createReactiveEditor();
+const editor = withVue(createVueEditor());
 editor.children = slateDescendant;
 const renderElement = ({
   attributes,
@@ -61,7 +62,7 @@ const renderElement = ({
   switch (element.type) {
     case "heading":
       return h("h" + element.depth, attributes, children);
-    case "code":
+    case "code-block":
       return h(
         CodeBlock,
         { ...useInheritRef(attributes), element },

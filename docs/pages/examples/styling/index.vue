@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { Slate, Editable } from "slate-vue3";
-import { createReactiveEditor } from "slate-vue3";
+import { Slate, Editable, createVueEditor } from "slate-vue3";
+import { withVue } from "slate-vue3";
 import { withHistory } from "slate-history";
 
-const editor1 = withHistory(createReactiveEditor());
+const editor1 = withHistory(withVue(createVueEditor()));
 editor1.children = [
   {
     type: "paragraph",
@@ -11,7 +11,7 @@ editor1.children = [
   },
 ];
 
-const editor2 = withHistory(createReactiveEditor());
+const editor2 = withHistory(withVue(createVueEditor()));
 editor2.children = [
   {
     type: "paragraph",

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Slate, Editable, createReactiveEditor } from "slate-vue3";
+import { Slate, Editable, withVue, createVueEditor } from "slate-vue3";
 import type { RenderElementProps, RenderLeafProps } from "slate-vue3";
 import { h } from "vue";
 import { Editor, Range, Point, Descendant, Node, Transforms } from "slate";
@@ -207,7 +207,7 @@ const renderLeaf = ({ attributes, children, leaf }: RenderLeafProps) => {
   return h("span", attributes, children);
 };
 
-const editor = withHistory(withTables(createReactiveEditor()));
+const editor = withHistory(withTables(withVue(createVueEditor())));
 editor.children = initialValue;
 </script>
 

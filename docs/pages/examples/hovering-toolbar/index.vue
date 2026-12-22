@@ -3,7 +3,8 @@ import {
   Slate,
   Editable,
   type RenderLeafProps,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { CSSProperties, h } from "vue";
 import {
@@ -103,7 +104,7 @@ const renderLeaf = ({ attributes, children, leaf }: RenderLeafProps) => {
   return h("span", { ...attributes, style }, children);
 };
 
-const editor = withHistory(withLayout(createReactiveEditor()));
+const editor = withHistory(withLayout(withVue(createVueEditor())));
 editor.children = initialValue;
 
 const onBeforeInput = (event: Event) => {

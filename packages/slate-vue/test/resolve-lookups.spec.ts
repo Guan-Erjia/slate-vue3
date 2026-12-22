@@ -1,7 +1,7 @@
 import { render } from "@testing-library/vue";
 import { h } from "vue";
 import { describe, expect, test } from "vitest";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { DOMEditor } from "slate-vue3/dom";
 import type { Descendant } from "slate";
 
@@ -10,7 +10,7 @@ const value: Descendant[] = [
 ];
 
 const setup = () => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.children = value;
 
   const errors: unknown[] = [];
@@ -30,7 +30,7 @@ const setup = () => {
 };
 
 const unmountedEditor = () => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.children = value;
   return editor;
 };

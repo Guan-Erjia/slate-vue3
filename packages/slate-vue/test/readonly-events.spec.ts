@@ -1,7 +1,7 @@
 import { h } from "vue";
 import { render, fireEvent } from "@testing-library/vue";
 import { describe, expect, test, vi } from "vitest";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { DOMEditor } from "slate-vue3/dom";
 
 import type { Editor } from "slate";
@@ -82,7 +82,7 @@ describe("readOnly event handlers", () => {
   test.each(events)(
     "%s reaches the caller without editing",
     async (name, fire) => {
-      const editor = createReactiveEditor();
+      const editor = withVue(createVueEditor());
       const handler = vi.fn();
       const children = [{ children: [{ text: "hello" }] }];
 
@@ -105,7 +105,7 @@ describe("readOnly event handlers", () => {
   );
 
   test("does not make readOnly viewers focusable by default", () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
 
     const element = renderReadOnlyEditor(editor, [
       { children: [{ text: "hello" }] },

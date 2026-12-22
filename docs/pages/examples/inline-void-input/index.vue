@@ -3,9 +3,10 @@ import { h, ref } from "vue";
 import {
   Slate,
   Editable,
-  createReactiveEditor,
+  withVue,
   useInheritRef,
   type RenderElementProps,
+  createVueEditor,
 } from "slate-vue3";
 import type { Descendant, Editor, Element } from "slate";
 import { withHistory } from "slate-history";
@@ -21,7 +22,7 @@ const withInlineVoids = (editor: Editor) => {
   return editor;
 };
 
-const editor = withInlineVoids(withHistory(createReactiveEditor()));
+const editor = withInlineVoids(withHistory(withVue(createVueEditor())));
 
 const initialValue: Descendant[] = [
   {

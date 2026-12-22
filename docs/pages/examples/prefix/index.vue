@@ -9,14 +9,15 @@ import {
   Editable,
   RenderLeafProps,
   RenderPlaceholderProps,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { Path, Editor, NodeEntry } from "slate";
 import { withHistory } from "slate-history";
 import { h } from "vue";
 import PrefixComp from "./PrefixComp.vue";
 
-const editor = withHistory(createReactiveEditor());
+const editor = withHistory(withVue(createVueEditor()));
 editor.children = [
   {
     type: "paragraph",

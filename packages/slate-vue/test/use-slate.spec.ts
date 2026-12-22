@@ -2,7 +2,7 @@ import { render } from "@testing-library/vue";
 import { createTextVNode, defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
 import { Transforms } from "slate";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { useEditorVersion } from "../render/version";
 
 describe("useEditorVersion", () => {
@@ -14,7 +14,7 @@ describe("useEditorVersion", () => {
   });
 
   it("tracks a global `v` counter for the editor", async () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     editor.children = [{ type: "block", children: [{ text: "test" }] }];
 
     const showThird = ref(false);

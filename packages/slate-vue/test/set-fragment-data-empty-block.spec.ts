@@ -1,6 +1,6 @@
 import { render } from "@testing-library/vue";
 import { Descendant, Editor, Transforms } from "slate";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { DOMEditor } from "slate-vue3/dom";
 import { describe, expect, test } from "vitest";
 import { h, nextTick } from "vue";
@@ -18,7 +18,7 @@ const clipboard = () => {
 };
 
 const copyAll = async (initialValue: Descendant[]) => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.children = initialValue;
 
   render(Slate, {
@@ -44,7 +44,7 @@ const lines = (...texts: string[]): Descendant[] =>
 
 describe("setFragmentData", () => {
   test("keeps an empty block as a line break in the copied HTML", async () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
 
     editor.children = [
       { children: [{ text: "before" }] },

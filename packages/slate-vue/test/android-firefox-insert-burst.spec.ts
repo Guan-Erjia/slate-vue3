@@ -3,7 +3,11 @@ import { Node, Point, Range } from "slate";
 import * as SlateDOM from "slate-vue3/dom";
 import { IS_NODE_MAP_DIRTY } from "slate-vue3/dom";
 import { DOMEditor } from "slate-vue3/dom";
-import { createAndroidInputManager, createReactiveEditor } from "slate-vue3";
+import {
+  createAndroidInputManager,
+  createVueEditor,
+  withVue,
+} from "slate-vue3";
 import { describe, test, expect, beforeEach, afterEach, vi } from "vitest";
 
 const env = vi.hoisted(() => ({ IS_FIREFOX: true }));
@@ -19,7 +23,7 @@ vi.mock("slate-vue3/dom", async () => {
 });
 
 const setup = () => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.children = [
     { children: [{ text: "like this:" }] },
     { children: [{ text: "" }] },

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { Slate, Editable, useInheritRef } from "slate-vue3";
+import { Slate, Editable, useInheritRef, createVueEditor } from "slate-vue3";
 import { h } from "vue";
-import { type RenderElementProps, createReactiveEditor } from "slate-vue3";
+import { type RenderElementProps, withVue } from "slate-vue3";
 import { CustomElement } from "../../../custom-types";
 import CheckListItem from "./CheckListsItem.vue";
 import { withChecklists } from "./plugin";
@@ -69,7 +69,7 @@ const renderElement = ({
   }
 };
 
-const editor = withHistory(withChecklists(createReactiveEditor()));
+const editor = withHistory(withChecklists(withVue(createVueEditor())));
 editor.children = initialValue;
 </script>
 

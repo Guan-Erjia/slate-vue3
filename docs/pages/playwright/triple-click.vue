@@ -11,7 +11,7 @@
 <script lang="ts" setup>
 import { defineComponent, h } from "vue";
 import { type Descendant } from "slate";
-import { Slate, Editable, createReactiveEditor } from "slate-vue3";
+import { Slate, Editable, withVue, createVueEditor } from "slate-vue3";
 
 const values = ["alpha", "beta", "gamma"];
 
@@ -24,7 +24,7 @@ const EditorFixture = defineComponent({
     },
   },
   setup(props) {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     editor.isIsolated = () => props.isolated;
     const initialValue: Descendant[] = values.map((text) => ({
       type: "paragraph",

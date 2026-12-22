@@ -4,18 +4,19 @@ import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/vue";
 import { h, nextTick } from "vue";
 import {
-  createReactiveEditor,
+  withVue,
   Editable,
   RenderLeafProps,
   Slate,
   RenderElementProps,
+  createVueEditor,
 } from "slate-vue3";
 
 const setup = (
   initialValue: Descendant[],
   isInline: (element: Element & { type?: string }) => boolean = () => false,
 ) => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.isInline = isInline;
   editor.children = initialValue;
 

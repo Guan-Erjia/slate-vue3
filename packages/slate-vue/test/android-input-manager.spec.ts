@@ -8,10 +8,11 @@ import {
 } from "slate-vue3/dom";
 import { describe, beforeEach, afterEach, test, expect, vi } from "vitest";
 import { createAndroidInputManager } from "../hooks/android-input-manager/android-input-manager";
-import { createReactiveEditor } from "../utils/createReactiveEditor";
+import { withVue } from "../plugin/with-vue";
+import { createVueEditor } from "../utils/createVueEditor";
 
 const setup = (text = "中文输入") => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.children = [{ children: [{ text }] }];
   const point = { path: [0, 0], offset: text.length };
   editor.selection = { anchor: point, focus: point };

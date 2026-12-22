@@ -55,7 +55,7 @@ There are many changes made, and almost every package in `slate-dom` has been mo
 We have consolidated all the packages in `slate-vue3` and introduced them as needed through diagonal lines,
 
 ```typescript
-import { Slate, Editable, createReactiveEditor } from 'slate-vue3';
+import { Slate, Editable, createVueEditor, withVue } from 'slate-vue3';
 import { withHistory } from 'slate-history';
 ...
 ```

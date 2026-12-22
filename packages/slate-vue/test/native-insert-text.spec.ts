@@ -1,7 +1,7 @@
 import { render, fireEvent } from "@testing-library/vue";
 import { h, nextTick } from "vue";
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { DOMEditor, IS_NODE_MAP_DIRTY } from "slate-vue3/dom";
 import { Node, type NodeEntry, Transforms } from "slate";
 
@@ -51,7 +51,7 @@ const setup = async (decorated: boolean, offset: number) => {
       return addEventListener.call(this, type, listener, options);
     });
 
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
 
   const insertText = editor.insertText;
 

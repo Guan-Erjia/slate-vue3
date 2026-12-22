@@ -2,12 +2,12 @@ import { Transforms } from "slate";
 import { expect, test, vi } from "vitest";
 import { render } from "@testing-library/vue";
 import { h, nextTick } from "vue";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { DOMEditor } from "slate-vue3/dom";
 import { sleep } from "../../../integration/support/utils";
 
 const setup = async () => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   const scrollSelectionIntoView = vi.fn();
 
   const initialValue = [

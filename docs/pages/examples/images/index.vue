@@ -4,7 +4,8 @@ import {
   Editable,
   type RenderElementProps,
   useInheritRef,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { h } from "vue";
 import imageExtensions from "image-extensions";
@@ -153,7 +154,7 @@ const withImages = (editor: CustomEditor) => {
   return editor;
 };
 
-const editor = withHistory(withImages(createReactiveEditor()));
+const editor = withHistory(withImages(withVue(createVueEditor())));
 editor.children = initialValue;
 const onClick = () => {
   const url = window.prompt("Enter the URL of the image:");

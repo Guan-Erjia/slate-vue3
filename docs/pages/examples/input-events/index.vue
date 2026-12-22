@@ -3,7 +3,8 @@ import {
   Slate,
   Editable,
   type RenderElementProps,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { DOMEditor } from "slate-vue3/dom";
 import { computed, h, onBeforeUnmount, onMounted, ref } from "vue";
@@ -74,7 +75,7 @@ const focusedBlockText = (editor: Editor) =>
     ? Node.string(Node.get(editor, editor.selection.anchor.path.slice(0, 1)))
     : "";
 
-const editor = withHistory(createReactiveEditor());
+const editor = withHistory(withVue(createVueEditor()));
 
 const entries = ref<string[]>([]);
 const startTime = ref<number | null>(null);

@@ -1,13 +1,13 @@
 import { render, cleanup } from "@testing-library/vue";
 import { h } from "vue";
-import { createReactiveEditor } from "slate-vue3";
+import { createVueEditor, withVue } from "slate-vue3";
 import { DOMEditor, IS_COMPOSING } from "slate-vue3/dom";
 import { Editor } from "slate";
 import { Editable, Slate } from "slate-vue3";
 import { describe, afterEach, test, expect } from "vitest";
 
 const setup = (text: string) => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
 
   editor.children = [{ type: "paragraph", children: [{ text }] }];
 
@@ -23,7 +23,7 @@ const setup = (text: string) => {
   return editor;
 };
 
-const domText = (editor: ReturnType<typeof createReactiveEditor>) => {
+const domText = (editor: ReturnType<typeof withVue>) => {
   const [text] = Editor.nodes(editor, { at: [0, 0] });
   const element = DOMEditor.toDOMNode(editor, text[0]);
 

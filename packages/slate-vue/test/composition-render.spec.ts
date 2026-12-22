@@ -1,10 +1,11 @@
 import { render } from "@testing-library/vue";
 import { Descendant, Editor, Transforms } from "slate";
 import {
-  createReactiveEditor,
+  withVue,
   Editable,
   RenderLeafProps,
   Slate,
+  createVueEditor,
 } from "slate-vue3";
 import * as SlateDOM from "slate-vue3/dom";
 import { afterEach, expect, test, vi } from "vitest";
@@ -32,7 +33,7 @@ afterEach(() => {
 });
 
 const setup = (container?: HTMLElement) => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   const initialValue: Descendant[] = [{ children: [{ text: "正文" }] }];
 
   const renderLeaf =

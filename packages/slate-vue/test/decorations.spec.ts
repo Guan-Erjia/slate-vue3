@@ -8,10 +8,11 @@ import {
 } from "slate";
 import { DOMEditor } from "slate-vue3/dom";
 import {
-  createReactiveEditor,
+  withVue,
   Editable,
   RenderLeafProps,
   Slate,
+  createVueEditor,
 } from "slate-vue3";
 import { render } from "@testing-library/vue";
 import { h, nextTick, ref, shallowRef } from "vue";
@@ -67,7 +68,7 @@ const otherNodes = () =>
 describe("decorations", () => {
   const withChunking = (chunking: boolean) => {
     const createEditor = () => {
-      const editor = createReactiveEditor();
+      const editor = withVue(createVueEditor());
 
       if (chunking) {
         editor.getChunkSize = () => 2;
@@ -415,7 +416,7 @@ describe("decorations", () => {
 
       describe("decorations", () => {
         it("skips splitting empty decorations when typing leaves the child count unchanged", async () => {
-          const editor = createReactiveEditor();
+          const editor = withVue(createVueEditor());
           const initialValue = [{ children: [{ text: "a" }] }, ...otherNodes()];
           const slateDom =
             await vi.importActual<typeof import("slate-vue3/dom")>(
@@ -445,7 +446,7 @@ describe("decorations", () => {
         });
 
         it("updates empty child decorations as ranges and children change", async () => {
-          const editor = createReactiveEditor();
+          const editor = withVue(createVueEditor());
           const initialValue = [{ children: [{ text: "a" }] }, ...otherNodes()];
 
           const bold = ref(false);

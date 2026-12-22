@@ -127,7 +127,8 @@ import {
   RenderChunkProps,
   Slate,
   useInheritRef,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { withHistory } from "slate-history";
 import {
@@ -251,7 +252,7 @@ const getInitialValue = (blocks: number) => {
 };
 
 const createEditor = (config: Config) => {
-  const editor = withHistory(createReactiveEditor());
+  const editor = withHistory(withVue(createVueEditor()));
   editor.getChunkSize = (node) =>
     config.chunking && node === editor ? config.chunkSize : null;
   return editor;

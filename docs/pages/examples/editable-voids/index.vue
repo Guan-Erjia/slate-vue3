@@ -12,7 +12,8 @@ import {
   Editable,
   RenderElementProps,
   useInheritRef,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import Toolbar from "../../../components/Toolbar.vue";
 import EditableVoid from "./EditableVoid.vue";
@@ -45,7 +46,7 @@ const initialValue: Descendant[] = [
   },
 ];
 
-const editor = withHistory(createReactiveEditor());
+const editor = withHistory(withVue(createVueEditor()));
 editor.children = initialValue;
 const renderElement = ({
   attributes,

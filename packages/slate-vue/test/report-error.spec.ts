@@ -1,4 +1,4 @@
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { DOMEditor, IS_FOCUSED } from "slate-vue3/dom";
 import { Transforms, type Descendant } from "slate";
 import { h, defineComponent, onMounted, onUpdated, nextTick } from "vue";
@@ -24,7 +24,7 @@ const childless = {
 } as Descendant;
 
 const setup = (initialValue: Descendant[], before?: ReturnType<typeof h>) => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.children = initialValue;
 
   const errors: unknown[] = [];
@@ -45,7 +45,7 @@ const setup = (initialValue: Descendant[], before?: ReturnType<typeof h>) => {
 
 describe("DOM lookups that may miss", () => {
   test("reports through the global error handler by default", () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     const error = new Error("unmapped");
     const reported: unknown[] = [];
 
@@ -62,7 +62,7 @@ describe("DOM lookups that may miss", () => {
   });
 
   test("does not report a lookup from a layout effect after typing", async () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     editor.children = [p("abc")];
 
     const errors: unknown[] = [];
@@ -123,7 +123,7 @@ describe("DOM lookups that may miss", () => {
 
   test("resolveDOMRange returns a range from a layout effect inside the first render", async () => {
     const results: unknown[] = [];
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     editor.children = [p("abc")];
 
     const Widget = defineComponent({
@@ -202,7 +202,7 @@ describe("DOM lookups that may miss", () => {
   });
 
   test("does not report elements and voids that render their children", async () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     editor.children = [
       p("a"),
       { type: "image", children: [{ text: "" }] } as Descendant,

@@ -64,7 +64,7 @@ npm install slate-vue3
 
 ```vue
 <script setup lang="ts">
-import { Slate, Editable, createReactiveEditor } from "slate-vue3";
+import { Slate, Editable, createVueEditor, withVue } from "slate-vue3";
 
 const initialValue = [
   {
@@ -72,7 +72,7 @@ const initialValue = [
     children: [{ text: "Let's start" }],
   },
 ];
-const editor = createReactiveEditor();
+const editor = withVue(createVueEditor());
 </script>
 
 <template>

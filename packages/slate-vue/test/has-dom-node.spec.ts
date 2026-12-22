@@ -2,13 +2,13 @@ import { describe, expect, test } from "vitest";
 import { h } from "vue";
 import { render } from "@testing-library/vue";
 import { DOMEditor } from "slate-vue3/dom";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 
 const initialValue = [{ type: "paragraph", children: [{ text: "hello" }] }];
 
 describe("DOMEditor.isMounted", () => {
   test("is false before the editor renders and true after", () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
 
     editor.children = initialValue;
 
@@ -29,7 +29,7 @@ describe("DOMEditor.isMounted", () => {
 
 describe("DOMEditor.hasDOMNode", () => {
   test("returns false instead of throwing when the editor is not mounted", () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     const target = document.createElement("div");
 
     expect(DOMEditor.hasDOMNode(editor, target)).toBe(false);
@@ -40,7 +40,7 @@ describe("nested native editing hosts", () => {
   test.each(["true", "", "plaintext-only", "TRUE"])(
     "excludes contenteditable=%s only inside a non-editable island",
     (contentEditable) => {
-      const editor = createReactiveEditor();
+      const editor = withVue(createVueEditor());
       editor.children = initialValue;
 
       const { container } = render(Slate, {
@@ -74,7 +74,7 @@ describe("nested native editing hosts", () => {
   );
 
   test("owns Slate text rendered inside an editable island", () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     editor.children = initialValue;
     const renderElement = ({ attributes, children }: any) =>
       h("div", { ...attributes, contentEditable: false }, [
@@ -102,7 +102,7 @@ describe("nested native editing hosts", () => {
   });
 
   test("keeps readonly text and non-editable descendants inside the editor", () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     editor.children = initialValue;
     const { container } = render(
       h(
@@ -125,7 +125,7 @@ describe("nested native editing hosts", () => {
   });
 
   test("keeps editable text when the editor itself is in a non-editable container", () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     editor.children = initialValue;
     const { container } = render(
       h(

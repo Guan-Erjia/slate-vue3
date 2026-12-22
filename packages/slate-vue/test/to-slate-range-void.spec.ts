@@ -1,5 +1,5 @@
 import { Descendant } from "slate";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { describe, expect, test } from "vitest";
 import { render } from "@testing-library/vue";
 import { h, nextTick } from "vue";
@@ -11,7 +11,7 @@ const initialValue: Descendant[] = [
 ];
 
 const renderEditor = () => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   const { isVoid } = editor;
   editor.isVoid = (element) =>
     (element as { type?: string }).type === "image" || isVoid(element);

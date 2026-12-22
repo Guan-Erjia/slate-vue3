@@ -1,7 +1,7 @@
 import { Descendant } from "slate";
 import { render } from "@testing-library/vue";
 import { h } from "vue";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { DOMEditor } from "slate-vue3/dom";
 import { nextTick } from "vue";
@@ -11,7 +11,7 @@ const initialValue: Descendant[] = [
 ];
 
 const renderEditor = (container: HTMLElement) => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
 
   editor.children = initialValue;
   render(Slate, {

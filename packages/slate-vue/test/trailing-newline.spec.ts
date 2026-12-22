@@ -2,7 +2,7 @@ import { Descendant, Editor, Transforms } from "slate";
 import { describe, expect, test, vi } from "vitest";
 import { render } from "@testing-library/vue";
 import { h, nextTick } from "vue";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { DOMEditor } from "slate-vue3/dom";
 
 vi.mock("slate-vue3/dom", async (importOriginal) => {
@@ -14,7 +14,7 @@ vi.mock("slate-vue3/dom", async (importOriginal) => {
 });
 
 const renderEditor = (initialValue: Descendant[]) => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.children = initialValue;
 
   render(Slate, {

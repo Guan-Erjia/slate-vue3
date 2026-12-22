@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import type { Descendant } from "slate";
 import {
-  createReactiveEditor,
+  withVue,
   Editable,
   Slate,
   type RenderElementProps,
+  createVueEditor,
 } from "slate-vue3";
 import { h, watch } from "vue";
 
-const editor = createReactiveEditor();
+const editor = withVue(createVueEditor());
 
 const initialValue: Descendant[] = [
   { type: "paragraph", children: [{ text: "inside" }] },

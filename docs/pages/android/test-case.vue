@@ -8,7 +8,8 @@ import {
   Slate,
   Editable,
   RenderLeafProps,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { Descendant } from "slate";
 import { withHistory } from "slate-history";
@@ -24,6 +25,6 @@ const renderLeaf = ({ attributes, children, leaf }: RenderLeafProps) => {
   }
   return h("span", attributes, children);
 };
-const editor = withHistory(createReactiveEditor());
+const editor = withHistory(withVue(createVueEditor()));
 editor.children = props.value;
 </script>

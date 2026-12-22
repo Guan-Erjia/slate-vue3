@@ -7,7 +7,7 @@ import {
 } from "slate-vue3/yjs";
 import * as Y from "yjs";
 import { Editor, Element, Transforms } from "slate";
-import { createReactiveEditor } from "slate-vue3";
+import { createVueEditor, withVue } from "slate-vue3";
 
 const modules = await resolveModules(import.meta.glob("./**/*.jsx"));
 
@@ -40,7 +40,7 @@ async function withTestingElements(editor: Editor, doc = new Y.Doc()) {
 }
 
 async function normalizedSlateDoc(sharedRoot: Y.XmlText) {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.children = yTextToSlateElement(sharedRoot).children;
   const e = await withTestingElements(editor);
   Editor.normalize(e, { force: true });
@@ -76,7 +76,7 @@ describe("slate-yjs", () => {
       const remoteDoc = new Y.Doc();
       Y.applyUpdateV2(remoteDoc, baseState);
       const remote = await withTestingElements(
-        createReactiveEditor(),
+        withVue(createVueEditor()),
         remoteDoc,
       );
 

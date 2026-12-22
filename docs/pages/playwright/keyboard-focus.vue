@@ -8,11 +8,11 @@
 
 <script setup lang="ts">
 import { type Descendant } from "slate";
-import { Slate, Editable, createReactiveEditor } from "slate-vue3";
+import { Slate, Editable, withVue, createVueEditor } from "slate-vue3";
 
 const initialValue: Descendant[] = [
   { type: "paragraph", children: [{ text: "hello world" }] },
 ];
-const editor = createReactiveEditor();
+const editor = withVue(createVueEditor());
 editor.children = initialValue;
 </script>

@@ -3,7 +3,8 @@ import {
   Slate,
   Editable,
   useInheritRef,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { computed, h } from "vue";
 import type { RenderElementProps, RenderLeafProps } from "slate-vue3";
@@ -199,7 +200,7 @@ const renderLeaf = ({ attributes, children, leaf }: RenderLeafProps) =>
     children,
   );
 
-const editor = withHistory(withInlines(createReactiveEditor()));
+const editor = withHistory(withInlines(withVue(createVueEditor())));
 editor.children = initialValue;
 const onKeyDown = (event: KeyboardEvent) => {
   // Default left/right behavior is unit:'character'.

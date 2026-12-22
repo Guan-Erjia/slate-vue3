@@ -1,10 +1,11 @@
 import { render } from "@testing-library/vue";
 import { Descendant, Editor, Transforms } from "slate";
 import {
-  createReactiveEditor,
+  withVue,
   Editable,
   RenderElementProps,
   Slate,
+  createVueEditor,
 } from "slate-vue3";
 import { DOMEditor } from "slate-vue3/dom";
 import { describe, expect, test } from "vitest";
@@ -30,7 +31,7 @@ const copy = async (
   initialValue: Descendant[],
   select: (editor: Editor) => void,
 ) => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.isInline = (element) => (element as { type?: string }).type === "link";
   editor.children = initialValue;
   render(Slate, {

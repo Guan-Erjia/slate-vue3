@@ -1,10 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import {
-  createReactiveEditor,
-  Editable,
-  RenderPlaceholderProps,
-  Slate,
-} from "slate-vue3";
+import { withVue, Editable, RenderPlaceholderProps, Slate, createVueEditor } from "slate-vue3";
 import { CSSProperties, h, nextTick } from "vue";
 import { render } from "@testing-library/vue";
 
@@ -26,7 +21,7 @@ describe("placeholder style", () => {
   });
 
   test("sets the WebKit-prefixed user-select so iOS Safari cannot select it", async () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     const renderedStyles: CSSProperties[] = [];
     const renderPlaceholder = ({
       attributes,

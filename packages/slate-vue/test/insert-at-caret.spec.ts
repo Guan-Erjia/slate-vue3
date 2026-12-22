@@ -1,7 +1,7 @@
 import { render } from "@testing-library/vue";
 import { Transforms } from "slate";
 import { IS_FOCUSED } from "slate-vue3/dom";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { nextTick, h } from "vue";
 import { describe, expect, it } from "vitest";
 import { insertAtCaret } from "../utils/insert-at-caret";
@@ -16,7 +16,7 @@ Object.defineProperty(HTMLElement.prototype, "isContentEditable", {
 });
 
 const setup = async (value = "hello world", offset = 5) => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
 
   const view = render(Slate, {
     props: {

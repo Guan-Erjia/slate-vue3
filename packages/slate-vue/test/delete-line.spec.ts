@@ -1,10 +1,10 @@
 import { Descendant, Node } from "slate";
-import { createReactiveEditor } from "slate-vue3";
+import { createVueEditor, withVue } from "slate-vue3";
 import { describe, test, expect } from "vitest";
 
 describe("deleteBackward with the line unit", () => {
   test("does not throw when the editor has no DOM to measure lines against", () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     const initialValue: Descendant[] = [
       { type: "paragraph", children: [{ text: "hello world" }] } as Descendant,
     ];

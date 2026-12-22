@@ -2,7 +2,7 @@ import { render } from "@testing-library/vue";
 import { describe, expect, test } from "vitest";
 import { IS_FOCUSED } from "slate-vue3/dom";
 import { h, nextTick } from "vue";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { Descendant } from "slate";
 
 const initialValue: Descendant[] = [
@@ -11,7 +11,7 @@ const initialValue: Descendant[] = [
 
 describe("Editable with an empty DOM selection", () => {
   test("drops a stale selection of a focused editor without a DOM selection", async () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     const { container } = render(Slate, {
       props: {
         editor,

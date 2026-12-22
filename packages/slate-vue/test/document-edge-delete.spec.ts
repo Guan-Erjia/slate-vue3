@@ -2,7 +2,7 @@ import * as SlateDOM from "slate-vue3/dom";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createEvent, fireEvent, render } from "@testing-library/vue";
 import { nextTick, h } from "vue";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 
 vi.mock("slate-vue3/dom", async (importOriginal) => {
   const actual = await importOriginal<typeof import("slate-vue3/dom")>();
@@ -45,7 +45,7 @@ for (const scenario of scenarios) {
         vi.mocked(SlateDOM).IS_ANDROID = true;
       }
 
-      const editor = createReactiveEditor();
+      const editor = withVue(createVueEditor());
       editor[scenario.method] = vi.fn();
 
       editor.children = [{ children: [{ text: "hello" }] }];

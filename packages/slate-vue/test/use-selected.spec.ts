@@ -2,7 +2,7 @@ import { Editor, Transforms } from "slate";
 import { render, waitFor } from "@testing-library/vue";
 import { beforeEach, describe, expect, it } from "vitest";
 import {
-  createReactiveEditor,
+  withVue,
   Editable,
   RenderElementProps,
   Slate,
@@ -10,6 +10,7 @@ import {
   useEditor,
   useInheritRef,
   useSelected,
+  createVueEditor,
 } from "slate-vue3";
 import {
   computed,
@@ -74,7 +75,7 @@ const MockElement = defineComponent({
 describe("useSelected", () => {
   const withChunking = (chunking: boolean) => {
     beforeEach(() => {
-      editor = createReactiveEditor();
+      editor = withVue(createVueEditor());
       editor.children = initialValue();
 
       if (chunking) {
@@ -217,7 +218,7 @@ describe("useSelected", () => {
     // Keeps referencing an element after it has been removed from the editor.
 
     const run = async (chunking: boolean) => {
-      const editor = createReactiveEditor();
+      const editor = withVue(createVueEditor());
       editor.children = [
         { children: [{ text: "one" }] },
         { children: [{ text: "two" }] },

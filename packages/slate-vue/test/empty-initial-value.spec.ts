@@ -1,12 +1,12 @@
 import { render } from "@testing-library/vue";
 import { Editor, Transforms } from "slate";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { describe, expect, test } from "vitest";
 import { h } from "vue";
 
 describe("an empty initialValue", () => {
   test("loads one empty block so the editor can hold a cursor and take input", async () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
 
     render(Slate, {
       props: {
@@ -27,7 +27,7 @@ describe("an empty initialValue", () => {
   });
 
   test("keeps a non-empty initialValue as given", () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     const initialValue = [{ children: [{ text: "kept" }] }];
     editor.children = initialValue;
 

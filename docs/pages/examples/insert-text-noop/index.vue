@@ -3,7 +3,8 @@ import {
   Slate,
   Editable,
   type RenderLeafProps,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { h } from "vue";
 import {
@@ -52,7 +53,7 @@ const renderLeaf = ({ attributes, children, leaf }: RenderLeafProps) =>
     children,
   );
 
-const editor = withNoUppercase(createReactiveEditor());
+const editor = withNoUppercase(withVue(createVueEditor()));
 editor.children = initialValue;
 </script>
 

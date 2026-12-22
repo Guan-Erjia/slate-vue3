@@ -1,7 +1,7 @@
 import { Transforms } from "slate";
 import { render } from "@testing-library/vue";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { h, nextTick } from "vue";
 
 describe("placeholder accessibility", () => {
@@ -9,7 +9,7 @@ describe("placeholder accessibility", () => {
   afterEach(() => vi.useRealTimers());
 
   const renderEditor = (props?: any) => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     editor.children = [{ children: [{ text: "" }] }];
     const { container } = render(Slate, {
       props: {

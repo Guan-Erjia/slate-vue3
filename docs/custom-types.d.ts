@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import { Descendant, BaseEditor, BaseRange } from "slate";
-import { DOMEditor } from "slate-vue3/dom";
+import { VueEditor } from "slate-vue3";
 
 export type BlockQuoteElement = {
   type: "block-quote" | "blockquote";
@@ -155,7 +155,7 @@ export type EmptyText = {
   text: string;
 };
 
-export type CustomEditor = BaseEditor & DOMEditor;
+export type CustomEditor = BaseEditor & VueEditor;
 
 declare module "slate" {
   interface CustomTypes {

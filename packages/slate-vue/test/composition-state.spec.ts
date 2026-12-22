@@ -2,11 +2,12 @@ import { sleep } from "@test-utils";
 import { cleanup, render, fireEvent } from "@testing-library/vue";
 import { Descendant, Editor, Range, Transforms } from "slate";
 import {
-  createReactiveEditor,
+  withVue,
   Editable,
   RenderElementProps,
   Slate,
   useComposing,
+  createVueEditor,
 } from "slate-vue3";
 import { DOMEditor } from "slate-vue3/dom";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -30,7 +31,7 @@ const initialValue: Descendant[] = [
 ];
 
 const setup = () => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
 
   const composing: boolean[] = [];
 

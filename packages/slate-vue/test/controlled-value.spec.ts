@@ -8,7 +8,7 @@ import {
   EDITOR_TO_PENDING_DIFFS,
   IS_COMPOSING,
 } from "slate-vue3/dom";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 
 Object.defineProperty(HTMLElement.prototype, "isContentEditable", {
   get() {
@@ -22,7 +22,7 @@ Object.defineProperty(HTMLElement.prototype, "isContentEditable", {
 const doc = (text: string): Descendant[] => [{ children: [{ text }] }];
 
 const setup = () => {
-  const editor = withHistory(createReactiveEditor());
+  const editor = withHistory(withVue(createVueEditor()));
   editor.children = doc("seed");
   return editor;
 };

@@ -24,7 +24,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { type Descendant, type Editor } from "slate";
-import { Slate, Editable, createReactiveEditor } from "slate-vue3";
+import { Slate, Editable, withVue, createVueEditor } from "slate-vue3";
 
 const initialValue: Descendant[] = [
   {
@@ -40,7 +40,7 @@ const initialValue: Descendant[] = [
   },
 ];
 
-const editor = createReactiveEditor();
+const editor = withVue(createVueEditor());
 editor.children = initialValue;
 
 const counter = ref<HTMLDivElement | null>(null);

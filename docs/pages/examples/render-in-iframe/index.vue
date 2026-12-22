@@ -4,7 +4,8 @@ import {
   Slate,
   Editable,
   type RenderLeafProps,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { DOMEditor } from "slate-vue3/dom";
 import { Descendant, Editor } from "slate";
@@ -67,7 +68,7 @@ const renderLeaf = ({ attributes, children, leaf }: RenderLeafProps) => {
   return h("span", attributes, _children);
 };
 
-const editor = withHistory(createReactiveEditor());
+const editor = withHistory(withVue(createVueEditor()));
 editor.children = initialValue;
 const HOTKEYS = {
   "mod+b": "bold",

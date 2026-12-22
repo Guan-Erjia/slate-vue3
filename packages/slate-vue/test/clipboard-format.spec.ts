@@ -1,6 +1,6 @@
 import { render } from "@testing-library/vue";
 import { Editor, Transforms } from "slate";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { describe, expect, it } from "vitest";
 import { h, nextTick } from "vue";
 
@@ -8,7 +8,7 @@ const rich = [{ children: [{ text: "hello", bold: true }] }];
 const plain = [{ children: [{ text: "hello" }] }];
 
 const copy = async (key?: string) => {
-  const editor = createReactiveEditor(key);
+  const editor = withVue(createVueEditor(), key);
 
   render(Slate, {
     props: {
@@ -33,7 +33,7 @@ const copy = async (key?: string) => {
 };
 
 const paste = (data: Record<string, string>, key?: string) => {
-  const editor = createReactiveEditor(key);
+  const editor = withVue(createVueEditor(), key);
   editor.children = [{ children: [{ text: "" }] }];
   Transforms.select(editor, Editor.start(editor, []));
   const transfer: Pick<DataTransfer, "types" | "getData"> = {

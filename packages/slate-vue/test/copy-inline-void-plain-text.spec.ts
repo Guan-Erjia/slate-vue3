@@ -1,10 +1,11 @@
 import { render } from "@testing-library/vue";
 import { Descendant, Editor, Transforms } from "slate";
 import {
-  createReactiveEditor,
+  withVue,
   Editable,
   RenderElementProps,
   Slate,
+  createVueEditor,
 } from "slate-vue3";
 import { DOMEditor } from "slate-vue3/dom";
 import { describe, expect, test } from "vitest";
@@ -25,7 +26,7 @@ const renderElement = ({
     : h("p", attributes, children);
 
 const copyAll = async (initialValue: Descendant[]) => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.isInline = (element) =>
     (element as Partial<Mention>).type === "mention";
   editor.isVoid = (element) => (element as Partial<Mention>).type === "mention";

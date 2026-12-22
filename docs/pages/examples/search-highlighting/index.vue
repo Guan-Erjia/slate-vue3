@@ -3,7 +3,8 @@ import {
   Slate,
   Editable,
   type RenderLeafProps,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { computed, h, ref } from "vue";
 import Toolbar from "../../../components/Toolbar.vue";
@@ -102,7 +103,7 @@ const decorate = computed(() => {
   };
 });
 
-const editor = withHistory(createReactiveEditor());
+const editor = withHistory(withVue(createVueEditor()));
 editor.children = initialValue;
 </script>
 

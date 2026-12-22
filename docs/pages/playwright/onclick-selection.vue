@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import type { Descendant } from "slate";
 
 const initialValue: Descendant[] = [
@@ -9,7 +9,7 @@ const initialValue: Descendant[] = [
   },
 ];
 
-const editor = createReactiveEditor();
+const editor = withVue(createVueEditor());
 editor.children = initialValue;
 
 const onClick = () => {

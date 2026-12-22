@@ -4,7 +4,8 @@ import {
   Editable,
   type RenderElementProps,
   type RenderLeafProps,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { h, ref, type VNodeChild } from "vue";
 import { isHotkey } from "is-hotkey";
@@ -112,7 +113,7 @@ Code blocks keep their text.
 \`\`\`
 `;
 
-const editor = withMdast(withHistory(createReactiveEditor()));
+const editor = withMdast(withHistory(withVue(createVueEditor())));
 
 const markdown = ref(initialMarkdown);
 const value = ref<Descendant[]>(toSlate(initialMarkdown));

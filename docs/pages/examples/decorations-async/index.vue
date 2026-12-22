@@ -35,10 +35,11 @@
 <script setup lang="ts">
 import { computed, h, onUnmounted, ref } from "vue";
 import {
-  createReactiveEditor,
+  withVue,
   Editable,
   RenderLeafProps,
   Slate,
+  createVueEditor,
 } from "slate-vue3";
 import { Descendant, Text, NodeEntry, Range } from "slate";
 import { DOMEditor } from "slate-vue3/dom";
@@ -98,7 +99,7 @@ const findDuplicateRanges = (editor: DOMEditor): Range[] => {
   return ranges;
 };
 
-const editor = withHistory(createReactiveEditor());
+const editor = withHistory(withVue(createVueEditor()));
 editor.children = initialValue;
 
 // Compute the initial decorations synchronously on mount.

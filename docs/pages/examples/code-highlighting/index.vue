@@ -25,7 +25,8 @@ import {
   RenderElementProps,
   RenderLeafProps,
   useInheritRef,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { withHistory } from "slate-history";
 import { DOMEditor } from "slate-vue3/dom";
@@ -63,7 +64,7 @@ const initialValue = [
 ]
 
 const App = () => {
-  const editor = createReactiveEditor()
+  const editor = withVue(createVueEditor())
   editor.children = initialValue
 
   return (
@@ -109,7 +110,7 @@ declare module 'slate' {
   },
 ];
 
-const editor = withHistory(createReactiveEditor());
+const editor = withHistory(withVue(createVueEditor()));
 editor.children = initialValue;
 
 const renderLeaf = (props: RenderLeafProps) => {

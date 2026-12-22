@@ -1,10 +1,10 @@
 import { Descendant, Transforms } from "slate";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createApp, h } from "vue";
 
 const mount = (container: HTMLElement) => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   const initialValue: Descendant[] = [{ children: [{ text: "a" }] }];
 
   const root = createApp({

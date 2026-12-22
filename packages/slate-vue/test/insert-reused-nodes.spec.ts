@@ -1,6 +1,6 @@
 import { render } from "@testing-library/vue";
 import { Descendant, Element, Transforms } from "slate";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { describe, expect, test, vi } from "vitest";
 import { h } from "vue";
 
@@ -8,7 +8,7 @@ const paragraph = (text: string) =>
   ({ type: "paragraph", children: [{ text }] }) as Element;
 
 const setup = () => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.children = [paragraph("start")];
   return editor;
 };
@@ -38,7 +38,7 @@ describe("inserting node objects that are already in use", () => {
   });
 
   test("re-inserting a rendered node does not duplicate React keys", () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     const initialValue: Descendant[] = [paragraph("one"), paragraph("two")];
     const errors: string[] = [];
     const error = vi

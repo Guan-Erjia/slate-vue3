@@ -5,9 +5,10 @@
   </code>
 </template>
 <script setup lang="ts">
-import { Element, Node } from "slate";
+import { Node } from "slate";
+import type { CodeBlockElement } from "../custom-types";
 const props = defineProps<{
-  element: Element;
+  element: CodeBlockElement;
 }>();
 
 const handleCopy = () => {

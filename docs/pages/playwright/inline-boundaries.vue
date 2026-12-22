@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import {
-  createReactiveEditor,
+  withVue,
   Editable,
   Slate,
   type RenderElementProps,
+  createVueEditor,
 } from "slate-vue3";
 import type { Descendant } from "slate";
 import { h } from "vue";
@@ -19,7 +20,7 @@ const initialValue: Descendant[] = [
   },
 ];
 
-const editor = createReactiveEditor();
+const editor = withVue(createVueEditor());
 editor.isInline = (element: any) => element.type === "link";
 editor.children = initialValue;
 

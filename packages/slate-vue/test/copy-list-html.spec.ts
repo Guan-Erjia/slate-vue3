@@ -2,10 +2,11 @@ import { h } from "vue";
 import { render } from "@testing-library/vue";
 import { describe, expect, it } from "vitest";
 import {
-  createReactiveEditor,
+  withVue,
   Editable,
   RenderElementProps,
   Slate,
+  createVueEditor,
 } from "slate-vue3";
 import { Descendant, Editor, Element, Range, Transforms } from "slate";
 
@@ -71,7 +72,7 @@ const renderElement = ({
 };
 
 const copy = (initialValue: Descendant[], selection?: Range) => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.children = initialValue;
   editor.isInline = (element) =>
     ["link", "mention"].includes((element as Element & { type: string }).type);

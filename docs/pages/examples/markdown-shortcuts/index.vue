@@ -8,7 +8,8 @@ import {
   Slate,
   Editable,
   RenderElementProps,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { h } from "vue";
 import { withShortcuts } from "./plugin";
@@ -51,7 +52,7 @@ const initialValue: Descendant[] = [
   },
 ];
 
-const editor = withHistory(withShortcuts(createReactiveEditor()));
+const editor = withHistory(withShortcuts(withVue(createVueEditor())));
 editor.children = initialValue;
 const renderElement = ({
   attributes,

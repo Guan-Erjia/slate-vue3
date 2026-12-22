@@ -1,6 +1,6 @@
 import { render } from "@testing-library/vue";
 import { Descendant, Node, Path, Point, Transforms } from "slate";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { DOMEditor } from "slate-vue3/dom";
 import { describe, expect, test, vi } from "vitest";
 import { h, nextTick } from "vue";
@@ -52,7 +52,7 @@ describe("typing after a soft break at the end of a leaf", () => {
         return addEventListener.call(this, type, listener, options);
       });
 
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     const initialValue = [
       { children: [{ text: "rich\n", bold: true }, { text: " text" }] },
     ] as Descendant[];

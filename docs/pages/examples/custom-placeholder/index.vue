@@ -3,7 +3,8 @@ import {
   Slate,
   Editable,
   type RenderPlaceholderProps,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { h } from "vue";
 import { Descendant } from "slate";
@@ -26,7 +27,7 @@ const renderPlaceholder = ({
     ),
   ]);
 };
-const editor = withHistory(createReactiveEditor());
+const editor = withHistory(withVue(createVueEditor()));
 editor.children = initialValue;
 </script>
 

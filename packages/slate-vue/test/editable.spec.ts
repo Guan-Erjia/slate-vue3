@@ -3,10 +3,11 @@ import { render } from "@testing-library/vue";
 import { h, nextTick } from "vue";
 import { describe, test, vi, expect, afterEach } from "vitest";
 import {
-  createReactiveEditor,
+  withVue,
   Editable,
   RenderElementProps,
   Slate,
+  createVueEditor,
 } from "slate-vue3";
 import { DOMEditor, IS_COMPOSING } from "slate-vue3/dom";
 
@@ -15,7 +16,7 @@ describe("slate-vue3", () => {
     describe("NODE_TO_KEY logic", () => {
       test("should not unmount the node that gets split on a split_node operation", async () => {
         const initialValue = [{ type: "block", children: [{ text: "test" }] }];
-        const editor = createReactiveEditor();
+        const editor = withVue(createVueEditor());
         editor.children = initialValue;
         const mounts = vi.fn();
 
@@ -43,7 +44,7 @@ describe("slate-vue3", () => {
           { type: "block", children: [{ text: "te" }] },
           { type: "block", children: [{ text: "st" }] },
         ];
-        const editor = createReactiveEditor();
+        const editor = withVue(createVueEditor());
         editor.children = initialValue;
         const mounts = vi.fn();
 
@@ -72,7 +73,7 @@ describe("slate-vue3", () => {
         { type: "block", children: [{ text: "te" }] },
         { type: "block", children: [{ text: "st" }] },
       ];
-      const editor = createReactiveEditor();
+      const editor = withVue(createVueEditor());
       editor.children = initialValue;
 
       const onChange = vi.fn();
@@ -100,7 +101,7 @@ describe("slate-vue3", () => {
 
     test("calls onValuechange when editor children change", async () => {
       const initialValue = [{ type: "block", children: [{ text: "test" }] }];
-      const editor = createReactiveEditor();
+      const editor = withVue(createVueEditor());
       editor.children = initialValue;
 
       const onChange = vi.fn();
@@ -122,7 +123,7 @@ describe("slate-vue3", () => {
 
     test("calls onValuechange when editor setNodes", async () => {
       const initialValue = [{ type: "block", children: [{ text: "test" }] }];
-      const editor = createReactiveEditor();
+      const editor = withVue(createVueEditor());
       editor.children = initialValue;
 
       const onChange = vi.fn();
@@ -153,7 +154,7 @@ describe("slate-vue3", () => {
     describe('translate="no"', () => {
       test('should have translate="no" attribute', () => {
         const initialValue = [{ type: "block", children: [{ text: "test" }] }];
-        const editor = createReactiveEditor();
+        const editor = withVue(createVueEditor());
         editor.children = initialValue;
 
         const { container } = render(Slate, {
@@ -166,7 +167,7 @@ describe("slate-vue3", () => {
       });
 
       test("should allow override of translate attribute", () => {
-        const editor = createReactiveEditor();
+        const editor = withVue(createVueEditor());
         const initialValue = [{ type: "block", children: [{ text: "test" }] }];
         editor.children = initialValue;
 
@@ -182,7 +183,7 @@ describe("slate-vue3", () => {
 
     test("does not throw while composing when the live DOM selection has rangeCount 0", async () => {
       const initialValue = [{ type: "block", children: [{ text: "test" }] }];
-      const editor = createReactiveEditor();
+      const editor = withVue(createVueEditor());
       editor.children = initialValue;
 
       render(Slate, {
@@ -228,7 +229,7 @@ describe("slate-vue3", () => {
         }) as unknown as DataTransfer;
 
       const renderEditor = () => {
-        const editor = createReactiveEditor();
+        const editor = withVue(createVueEditor());
         editor.children = initialValue;
 
         render(Slate, {
@@ -240,7 +241,7 @@ describe("slate-vue3", () => {
       };
 
       const dispatch = async (
-        editor: ReturnType<typeof createReactiveEditor>,
+        editor: ReturnType<typeof withVue>,
         type: "dragstart" | "drop",
         text: string,
       ) => {

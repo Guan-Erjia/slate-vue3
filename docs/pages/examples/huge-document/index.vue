@@ -3,7 +3,8 @@ import {
   Slate,
   Editable,
   type RenderElementProps,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { h } from "vue";
 import { faker } from "@faker-js/faker";
@@ -41,7 +42,7 @@ const renderElement = ({
       return h("p", attributes, children);
   }
 };
-const editor = withHistory(createReactiveEditor());
+const editor = withHistory(withVue(createVueEditor()));
 editor.children = initialValue;
 </script>
 <template>

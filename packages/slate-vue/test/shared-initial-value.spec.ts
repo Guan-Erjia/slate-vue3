@@ -2,15 +2,15 @@ import { Descendant, Transforms } from "slate";
 import { describe, expect, test } from "vitest";
 import { render } from "@testing-library/vue";
 import { h, nextTick } from "vue";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { DOMEditor } from "slate-vue3/dom";
 
 const value = () =>
   [{ children: [{ text: "start" }] }] as unknown as Descendant[];
 
 const renderTwo = (first: Descendant[], second: Descendant[]) => {
-  const one = createReactiveEditor();
-  const two = createReactiveEditor();
+  const one = withVue(createVueEditor());
+  const two = withVue(createVueEditor());
 
   const { container } = render({
     render() {

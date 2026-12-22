@@ -1,6 +1,7 @@
 import { Descendant, Editor, Range, Transforms } from "slate";
 import { describe, test, expect } from "vitest";
-import { createReactiveEditor } from "../utils/createReactiveEditor";
+import { withVue } from "../plugin/with-vue";
+import { createVueEditor } from "slate-vue3";
 
 const dataTransfer = (text: string) =>
   ({
@@ -124,7 +125,7 @@ describe("insertTextData with several lines", () => {
         fixture.name
       }`, () => {
         const create = () => {
-          const editor = createReactiveEditor();
+          const editor = withVue(createVueEditor());
           editor.isInline = (element) =>
             (element as { type?: string }).type === "link";
           editor.children = JSON.parse(JSON.stringify(fixture.children));
@@ -144,7 +145,7 @@ describe("insertTextData with several lines", () => {
   }
 
   test("keeps every pasted line inside a link", () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     editor.isInline = (element) =>
       (element as { type?: string }).type === "link";
     editor.children = [
@@ -191,7 +192,7 @@ describe("insertTextData with several lines", () => {
   });
 
   test("applies pending marks to every pasted line", () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     editor.children = [
       { type: "paragraph", children: [{ text: "plain" }] } as Descendant,
     ];
@@ -207,7 +208,7 @@ describe("insertTextData with several lines", () => {
   });
 
   test("applies one operation per pasted line", () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
     editor.children = [
       { type: "paragraph", children: [{ text: "" }] } as Descendant,
     ];

@@ -3,10 +3,11 @@ import { nextTick } from "vue";
 import { Descendant, Editor, Transforms } from "slate";
 import { h } from "vue";
 import {
-  createReactiveEditor,
+  withVue,
   Editable,
   RenderElementProps,
   Slate,
+  createVueEditor,
 } from "slate-vue3";
 import { describe, expect, it } from "vitest";
 
@@ -15,7 +16,7 @@ describe("copying a range ending in a void", () => {
     it(`restores the trailing ${
       inline ? "mention" : "image"
     } from HTML alone`, async () => {
-      const editor = createReactiveEditor();
+      const editor = withVue(createVueEditor());
       editor.isVoid = (element) => "id" in element;
       editor.isInline = (element) => inline && editor.isVoid(element);
       const text = { text: "before" };
@@ -66,7 +67,7 @@ describe("copying a range ending in a void", () => {
       expect(data["text/html"]).toContain(label);
       expect(data["text/plain"]).toBe(inline ? "before@Kim" : "before\nphoto");
 
-      const target = createReactiveEditor();
+      const target = withVue(createVueEditor());
       target.isVoid = editor.isVoid;
       target.isInline = editor.isInline;
       target.children = [{ children: [{ text: "" }] }];

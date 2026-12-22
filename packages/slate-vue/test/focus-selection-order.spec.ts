@@ -1,6 +1,6 @@
 import { render } from "@testing-library/vue";
 import { Descendant, Transforms } from "slate";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { DOMEditor } from "slate-vue3/dom";
 import { describe, expect, test, vi } from "vitest";
 import { h, nextTick } from "vue";
@@ -11,7 +11,7 @@ const initialValue: Descendant[] = [
 
 describe("ReactEditor.focus", () => {
   test("restores the DOM selection after focusing the editable", async () => {
-    const editor = createReactiveEditor();
+    const editor = withVue(createVueEditor());
 
     editor.children = initialValue;
     render(Slate, {

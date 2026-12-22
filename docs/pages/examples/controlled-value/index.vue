@@ -2,7 +2,7 @@
 import { onUnmounted, ref } from "vue";
 import { Element, type Descendant } from "slate";
 import { HistoryEditor, withHistory } from "slate-history";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 
 const chunks = [
   "External ",
@@ -41,7 +41,9 @@ const withStreamOutsideHistory = <T extends HistoryEditor>(editor: T): T => {
   return editor;
 };
 
-const editor = withStreamOutsideHistory(withHistory(createReactiveEditor()));
+const editor = withStreamOutsideHistory(
+  withHistory(withVue(createVueEditor())),
+);
 editor.children = initialValue;
 
 const value = ref<Descendant[]>(initialValue);

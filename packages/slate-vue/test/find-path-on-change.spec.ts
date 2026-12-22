@@ -2,14 +2,14 @@ import { Descendant, Node, Path, Transforms } from "slate";
 import { describe, expect, test } from "vitest";
 import { render } from "@testing-library/vue";
 import { h, nextTick } from "vue";
-import { createReactiveEditor, Editable, Slate } from "slate-vue3";
+import { withVue, Editable, Slate, createVueEditor } from "slate-vue3";
 import { DOMEditor } from "slate-vue3/dom";
 
 const paragraph = (text: string) =>
   ({ children: [{ text }] }) as unknown as Descendant;
 
 const renderWithOnChange = (initialValue: Descendant[]) => {
-  const editor = createReactiveEditor();
+  const editor = withVue(createVueEditor());
   editor.children = initialValue;
 
   const seen: { expected: Path; found: Path | string }[][] = [];

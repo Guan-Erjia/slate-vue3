@@ -9,7 +9,8 @@ import {
   Editable,
   RenderElementProps,
   useInheritRef,
-  createReactiveEditor,
+  withVue,
+  createVueEditor,
 } from "slate-vue3";
 import { h } from "vue";
 import VideoElement from "./VideoElement.vue";
@@ -48,7 +49,7 @@ const withEmbeds = (editor: CustomEditor) => {
   return editor;
 };
 
-const editor = withHistory(withEmbeds(createReactiveEditor()));
+const editor = withHistory(withEmbeds(withVue(createVueEditor())));
 editor.children = initialValue;
 const renderElement = ({
   attributes,
