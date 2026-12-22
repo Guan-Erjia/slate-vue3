@@ -3,6 +3,7 @@ import {
   DOMEditor,
   getSelection,
   IS_ANDROID,
+  IS_CHROME,
   IS_COMPOSING,
   IS_FIREFOX,
   MARK_PLACEHOLDER_SYMBOL,
@@ -10,6 +11,7 @@ import {
 import { defineComponent, h, onMounted, onUpdated, ref, watch } from "vue";
 import { useEditor } from "../hooks/use-editor";
 import { useRenderProps } from "../render/fn";
+import { insertAtCaret } from "../utils/insert-at-caret";
 
 export const StringComp = defineComponent({
   name: "slate-string",
@@ -112,6 +114,14 @@ const TextString = defineComponent({
           if (composingNode && spanRef.value.contains(composingNode)) {
             return;
           }
+        }
+
+        if (
+          IS_CHROME &&
+          !props.isTrailing &&
+          insertAtCaret(editor, spanRef.value, textWithTrailing)
+        ) {
+          return;
         }
 
         spanRef.value.textContent = textWithTrailing;

@@ -76,13 +76,13 @@ import {
   wrapNodes,
   deleteText,
   Node,
-  BaseEditor,
   Operation,
   setChildren,
   getSplitProperties,
   insertionPoint,
   word,
   hasRange,
+  Editor,
 } from "slate";
 import {
   DOMEditor,
@@ -103,7 +103,7 @@ const RERENDERING_OPERATIONS = new Set<Operation["type"]>([
   "set_node",
 ]);
 
-export const createReactiveEditor = <T extends BaseEditor>(
+export const createReactiveEditor = <T extends Editor>(
   clipboardFormatKey = "x-slate-fragment",
 ): T & ReactiveEditor => {
   const editor = shallowReactive(createEditor());
