@@ -82,10 +82,10 @@ const wrapInClipboardAncestors = (
   return wrapped;
 };
 
-export const withDOM = (
-  editor: Editor,
+export const withDOM = <T extends Editor>(
+  editor: T,
   clipboardFormatKey = "x-slate-fragment",
-): DOMEditor => {
+): T & DOMEditor => {
   const e = editor;
   const { apply, onChange, deleteBackward, addMark, removeMark, insertNodes } =
     e;

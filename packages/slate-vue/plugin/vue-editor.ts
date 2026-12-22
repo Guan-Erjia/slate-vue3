@@ -2,10 +2,10 @@ import { Ancestor } from "slate";
 import { DOMEditor, type DOMEditorInterface } from "slate-vue3/dom";
 
 /**
- * A Reactive and DOM-specific version of the `Editor` interface.
+ * A React and DOM-specific version of the `Editor` interface.
  */
 
-export interface ReactiveEditor extends DOMEditor {
+export interface VueEditor extends DOMEditor {
   /**
    * Determines the chunk size used by the children chunking optimization. If
    * null is returned (which is the default), the chunking optimization is
@@ -14,6 +14,6 @@ export interface ReactiveEditor extends DOMEditor {
   getChunkSize: (node: Ancestor) => number | null;
 }
 
-export type ReactiveEditorInterface = DOMEditorInterface;
+export type VueEditorInterface = DOMEditorInterface;
 
-export const ReactiveEditor: ReactiveEditorInterface = DOMEditor;
+export const VueEditor: VueEditorInterface = DOMEditor;

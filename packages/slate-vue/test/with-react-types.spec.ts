@@ -1,16 +1,17 @@
-import { BaseEditor, createEditor, Editor } from "slate";
-import { ReactiveEditor } from "../utils/reactive-editor";
+import { createEditor, Editor } from "slate";
+import { VueEditor } from "../plugin/vue-editor";
+import { withVue } from "../plugin/with-vue";
+import { createVueEditor } from "../utils/createVueEditor";
 import { describe, expect, it } from "vitest";
-import { createReactiveEditor } from "slate-vue3";
 
-const editor = createReactiveEditor();
-const editorCheck: Editor & ReactiveEditor = editor;
+const editor = withVue(createVueEditor());
+const editorCheck: Editor & VueEditor = editor;
 
-const withReactPlugin = <T extends Editor>(e: T) => e;
+const withReactPlugin = <T extends Editor>(e: T) => withVue(e);
 const pluginEditor = withReactPlugin(createEditor());
-const pluginCheck: Editor & ReactiveEditor = pluginEditor;
+const pluginCheck: Editor & VueEditor = pluginEditor;
 
-const baseEditorOnly = (base: BaseEditor) => base;
+const baseEditorOnly = (base: Editor) => withVue(base);
 
 describe("withReact types", () => {
   it("returns an editor with ReactEditor behavior", () => {

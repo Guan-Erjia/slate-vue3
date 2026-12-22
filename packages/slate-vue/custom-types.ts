@@ -1,9 +1,9 @@
 import { BaseRange, BaseText } from "slate";
-import { ReactiveEditor } from "./utils/reactive-editor";
+import { VueEditor } from "./plugin/vue-editor";
 
 declare module "slate" {
   interface CustomTypes {
-    Editor: ReactiveEditor;
+    Editor: VueEditor;
     Text: BaseText & {
       placeholder?: string;
       onPlaceholderResize?: (node: HTMLElement | null) => void;
