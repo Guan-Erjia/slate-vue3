@@ -1,3 +1,25 @@
+# [3.0.0](https://github.com/Guan-Erjia/slate-vue3/compare/v_2.5.1...v_3.0.0) (2026-12-22)
+
+
+* feat!: change the editor API ([79645d2](https://github.com/Guan-Erjia/slate-vue3/commit/79645d278f060ef5a6694c4da974d80c01f05fa9))
+
+
+### Bug Fixes
+
+* decorations test and performance ([ceea1d8](https://github.com/Guan-Erjia/slate-vue3/commit/ceea1d89d5f57288361bd6f49b151c00daea636d))
+* heading element ([eea183a](https://github.com/Guan-Erjia/slate-vue3/commit/eea183a7fe14bd269a8652df7b8b355df7dd7405))
+
+
+### Features
+
+* sperate plugin ([2a8642d](https://github.com/Guan-Erjia/slate-vue3/commit/2a8642d7951cfac55f51ac3f70c09c1520c1b187))
+* update slate version ([359c507](https://github.com/Guan-Erjia/slate-vue3/commit/359c5079761ca01a899d1ed38a550374f4a6c9a8))
+
+
+### BREAKING CHANGES
+
+* replace the old editor API with the new one.
+
 ## [2.5.1](https://github.com/Guan-Erjia/slate-vue3/compare/v_2.5.0...v_2.5.1) (2026-12-12)
 
 # [2.5.0](https://github.com/Guan-Erjia/slate-vue3/compare/v_2.4.1...v_2.5.0) (2026-12-10)
