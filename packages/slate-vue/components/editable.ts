@@ -35,6 +35,8 @@ import {
   IS_NODE_MAP_DIRTY,
   EDITOR_TO_PENDING_INSERTION_MARKS,
   TRIPLE_CLICK,
+  getComposedRanges,
+  collectShadowRoots,
 } from "slate-vue3/dom";
 import {
   computed,
@@ -306,7 +308,12 @@ export const Editable = defineComponent({
       const el = DOMEditor.toDOMNode(editor, editor);
       const root = el.getRootNode();
 
-      if (!processing.value && IS_WEBKIT && root instanceof ShadowRoot) {
+      if (
+        !processing.value &&
+        IS_WEBKIT &&
+        root instanceof ShadowRoot &&
+        typeof getSelection(root)?.getComposedRanges !== "function"
+      ) {
         processing.value = true;
 
         const active = getActiveElement();
@@ -345,7 +352,7 @@ export const Editable = defineComponent({
           return Transforms.deselect(editor);
         }
 
-        const { anchorNode, focusNode } = domSelection;
+        const { anchorNode, focusNode } = getSelectionNodes(root, domSelection);
 
         const anchorNodeSelectable =
           DOMEditor.hasEditableTarget(editor, anchorNode) ||
@@ -427,9 +434,14 @@ export const Editable = defineComponent({
         return null;
       }
 
+      const { anchorNode, focusNode } = getSelectionNodes(
+        DOMEditor.findDocumentOrShadowRoot(editor),
+        domSelection,
+      );
+
       if (
-        !DOMEditor.hasSelectableTarget(editor, domSelection.anchorNode) ||
-        !DOMEditor.hasTarget(editor, domSelection.focusNode)
+        !DOMEditor.hasSelectableTarget(editor, anchorNode) ||
+        !DOMEditor.hasTarget(editor, focusNode)
       ) {
         return null;
       }
@@ -500,8 +512,9 @@ export const Editable = defineComponent({
           }
 
           // Get anchorNode and focusNode
-          const focusNode = domSelection.focusNode;
-          let anchorNode;
+          const nodes = getSelectionNodes(root, domSelection);
+          const { focusNode } = nodes;
+          let { anchorNode } = nodes;
 
           // COMPAT: In firefox the normal selection way does not work
           // (https://github.com/ianstormtaylor/slate/pull/5486#issue-1820720223)
@@ -518,8 +531,6 @@ export const Editable = defineComponent({
               // Left to right
               anchorNode = firstRange.startContainer;
             }
-          } else {
-            anchorNode = domSelection.anchorNode;
           }
 
           // verify that the dom selection is in the editor
@@ -2379,3 +2390,28 @@ export const Editable = defineComponent({
     };
   },
 });
+
+const getSelectionNodes = (
+  root: Document | ShadowRoot,
+  domSelection: Selection,
+) => {
+  if (root instanceof ShadowRoot) {
+    const ranges = getComposedRanges(domSelection, collectShadowRoots(root));
+    if (ranges.length > 0) {
+      const range = ranges[0];
+      return domSelection.direction === "backward"
+        ? {
+            anchorNode: range.endContainer,
+            focusNode: range.startContainer,
+          }
+        : {
+            anchorNode: range.startContainer,
+            focusNode: range.endContainer,
+          };
+    }
+  }
+  return {
+    anchorNode: domSelection.anchorNode,
+    focusNode: domSelection.focusNode,
+  };
+};

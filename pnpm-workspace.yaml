@@ -1,10 +1,10 @@
 allowBuilds:
   esbuild: false
 minimumReleaseAgeExclude:
-  - ini@1.3.6
-  - ansi-regex@5.0.1
-  - esbuild@0.28.1
-  - '@babel/core@7.29.1'
-  - slate@0.148.0 || 0.148.1
-  - slate-history@0.148.1
-  - slate-hyperscript@0.148.1
+  - ini
+  - ansi-regex
+  - esbuild
+  - '@babel/core'
+  - slate
+  - slate-history
+  - slate-hyperscript

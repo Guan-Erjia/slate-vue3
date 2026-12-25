@@ -28,6 +28,7 @@ const BaseConfig: UserConfig = {
       "./packages/slate-vue/test/**/*.spec.ts",
     ],
     environment: "jsdom",
+    setupFiles: ["./packages/slate-vue/test/setup.ts"],
   },
   resolve: {
     alias: {
